@@ -228,7 +228,7 @@ for (const width of [1440, 390]) {
     })
     await page.goto('/')
     await expect(page.locator('header a[href="/guides"]')).toHaveCount(0)
-    await expect(page.locator('header').getByRole('link', { name: 'get your next outfit', exact: true })).toHaveAttribute('href', /^sms:\+18556762419[?&]body=/)
+    await expect(page.locator('header').getByRole('link', { name: 'find my next look', exact: true })).toHaveAttribute('href', /^sms:\+18556762419[?&]body=/)
     await expect(page.locator('a[href="/research"], a[href^="/research/"]')).toHaveCount(0)
     await expect(page.locator('footer a[href="/guides"]')).toHaveCount(0)
     await expect(page.locator('footer').getByRole('link', { name: /^style guides$/i })).toHaveCount(0)

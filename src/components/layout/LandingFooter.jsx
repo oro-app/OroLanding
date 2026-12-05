@@ -2,7 +2,7 @@ import { Heading, Text } from 'oro-kit'
 import { FOOTER_LINKS } from '../../lib/siteLinks'
 import { HomeCta, HomeLogo } from '../home/HomeChrome'
 
-export default function LandingFooter({ landing = false, closerTitle = 'save your spot.', closerText = "text oro to join the waitlist. we'll let you know when access opens.", closerAction }) {
+export default function LandingFooter({ landing = false, closerTitle = 'your next look starts here.', closerText = 'text oro for outfit ideas from your own closet.', closerAction }) {
   if (!landing) {
     return (
       <footer className="halo-footer halo-container">
@@ -21,7 +21,7 @@ export default function LandingFooter({ landing = false, closerTitle = 'save you
         <section className="halo-footer-closer" aria-labelledby="closer-title" data-analytics-section="final_cta">
           <Heading as="h2" variant="title" id="closer-title">{closerTitle}</Heading>
           {closerText && <Text muted>{closerText}</Text>}
-          {closerAction || <HomeCta place="closer">get your next outfit</HomeCta>}
+          {closerAction || <HomeCta place="closer">find my next look</HomeCta>}
         </section>
         <div className="halo-footer-main">
           <div className="halo-footer-brand">

@@ -85,7 +85,7 @@ export default function TextOroModal({ open, onClose, source }) {
         </button>
         <div className="text-oro-copy">
           <h2 id={titleId}>get oro's number</h2>
-          <p>text oro to join the waitlist. already subscribed? keep texting as usual.</p>
+          <p>text oro to find your next look. already subscribed? keep texting as usual.</p>
           <a className="text-oro-number" href={smsLink}
             onClick={() => trackEvent('message_app_open', { location: source, method: 'phone_number' })}>
             <MessagesIcon />

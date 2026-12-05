@@ -33,7 +33,7 @@ function OroCta() {
     <aside className="geo-cta" aria-labelledby="geo-cta-title">
       <Heading as="h2" variant="section" id="geo-cta-title">Make it work for your closet.</Heading>
       <p>{ORO_DESCRIPTION}</p>
-      <p>Text Oro to join the waitlist for advice based on the clothes you actually own.</p>
+      <p>Text Oro to find your next look with the clothes you actually own.</p>
       <HomeCta place="geo-article">Meet Oro</HomeCta>
     </aside>
   )

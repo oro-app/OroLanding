@@ -60,7 +60,7 @@ export function HomeHeader({ showCta = true, sticky = true, ctaVariant = 'primar
       <div className="halo-container halo-header-inner">
         <a className="halo-logo-link" href="/" aria-label="oro home"><HomeLogo src="/oro-logo/oro-logo-ink.webp" /></a>
         {showCta && <nav className="halo-nav" aria-label="oro">
-          <HomeCta place="header" variant={ctaVariant}>get your next outfit</HomeCta>
+          <HomeCta place="header" variant={ctaVariant}>find my next look</HomeCta>
         </nav>}
       </div>
     </header>

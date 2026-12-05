@@ -79,7 +79,7 @@ const SUCCESS_HTML = `<!doctype html>
   <div class="meta">oro Insiders</div>
   <h1>You're unsubscribed.</h1>
   <p>You won't receive any more issues of oro Insiders. If this was a mistake, reply to any past issue and we'll add you back.</p>
-  <p>The oro app waitlist is separate. Visit <a href="https://buildingoro.ca">buildingoro.ca</a> if you want to manage that.</p>
+  <p>Your oro app signup is separate. Visit <a href="https://buildingoro.ca">buildingoro.ca</a> if you want to manage that.</p>
 </body>
 </html>`;
 

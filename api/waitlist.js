@@ -38,7 +38,7 @@ export default async function handler(req, res) {
       return res.status(409).json({ code: 'already_registered' });
     }
     console.error('Supabase insert error:', dbError);
-    return res.status(500).json({ error: 'Failed to join waitlist' });
+    return res.status(500).json({ error: 'Failed to subscribe' });
   }
 
   if (SHEETS_WEBHOOK_URL) {
