@@ -21,7 +21,7 @@ export default function LandingFooter({ landing = false, closerTitle = 'save you
         <section className="halo-footer-closer" aria-labelledby="closer-title" data-analytics-section="final_cta">
           <Heading as="h2" variant="title" id="closer-title">{closerTitle}</Heading>
           {closerText && <Text muted>{closerText}</Text>}
-          {closerAction || <HomeCta place="closer">join the waitlist</HomeCta>}
+          {closerAction || <HomeCta place="closer">get your next outfit</HomeCta>}
         </section>
         <div className="halo-footer-main">
           <div className="halo-footer-brand">
