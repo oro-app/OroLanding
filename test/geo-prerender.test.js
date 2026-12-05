@@ -54,7 +54,7 @@ test('every GEO page includes crawlable headings, direct answers, sections, and 
       ? [page.summary, page.methodology, ...page.limitations, ...page.definitions.map(({ term, definition }) => `${term}${definition}`)]
       : [...page.answer, ...page.sections.flatMap(({ heading, paragraphs = [], bullets = [] }) => [heading, ...paragraphs, ...bullets])]
     for (const text of expected) assert.ok(visible.includes(text), `${page.path} must prerender ${text}`)
-    assert.match(body, /href="sms:\+18556762419[^"]*"[^>]*>[\s\S]*?Meet Oro/)
+    assert.match(body, /href="sms:\+14155137211[^"]*"[^>]*>[\s\S]*?Meet Oro/)
     for (const related of page.related || []) assert.ok(body.includes(`href="${related}"`), `${page.path} must link ${related}`)
     for (const source of page.sources || []) {
       assert.ok(body.includes(`href="${source.url}"`), `${page.path} must link ${source.url}`)

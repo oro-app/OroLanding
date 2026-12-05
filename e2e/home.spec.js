@@ -25,7 +25,7 @@ test('home page loads cleanly @smoke', async ({ page }) => {
   expect(errors).toEqual([])
 })
 
-const SMS_LINK = /^sms:\+18556762419[?&]body=/
+const SMS_LINK = /^sms:\+14155137211[?&]body=/
 
 for (const place of ['header', 'hero', 'closer']) {
   test(`${place} CTA opens the desktop QR handoff`, async ({ page }) => {
@@ -36,7 +36,7 @@ for (const place of ['header', 'hero', 'closer']) {
     await cta.click()
     const dialog = page.getByRole('dialog', { name: "get oro's number" })
     await expect(dialog).toBeVisible()
-    await expect(dialog.getByText('+1 (855) 676-2419')).toBeVisible()
+    await expect(dialog.getByText('+1 (415) 513-7211')).toBeVisible()
     await expect(dialog.getByAltText('QR code to start a text with oro')).toBeVisible()
     await expect(dialog.getByRole('link', { name: 'Terms of Service' })).toHaveAttribute('href', '/terms')
     await expect(dialog.getByRole('link', { name: 'Privacy Policy' })).toHaveAttribute('href', '/privacy')
@@ -56,7 +56,7 @@ test('mobile CTA is a prefilled SMS deep link without the QR modal', async ({ pa
   })
   await page.goto('/')
   const cta = page.locator('.halo-cta--hero')
-  await expect(cta).toHaveAttribute('href', `sms:+18556762419&body=${encodeURIComponent("hey oro, let's get started!")}`)
+  await expect(cta).toHaveAttribute('href', `sms:+14155137211&body=${encodeURIComponent("hey oro, let's get started!")}`)
 })
 
 test('CTA handoff records click and modal analytics', async ({ page }) => {

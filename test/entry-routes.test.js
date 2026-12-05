@@ -18,6 +18,6 @@ test('retired signup routes redirect to the common texting entry', () => {
 test('phone links contain the same greeting without invitation metadata', () => {
   for (const [agent, separator] of [['iPhone', '&'], ['Android', '?']]) {
     const link = getOroTextLink(agent, 'https://askoro.now/invite?ref=retired')
-    assert.equal(link, `sms:+18556762419${separator}body=${encodeURIComponent(ORO_FIRST_MESSAGE)}`)
+    assert.equal(link, `sms:+14155137211${separator}body=${encodeURIComponent(ORO_FIRST_MESSAGE)}`)
   }
 })

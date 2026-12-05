@@ -78,7 +78,7 @@ async function checkRoute(page, request, route, viewport) {
   expect(layout.width).toBeLessThanOrEqual(721)
   expect(layout.lineHeight).toBeGreaterThan(28)
   const cta = article.getByRole('link', { name: 'Meet Oro', exact: true })
-  await expect(cta).toHaveAttribute('href', /^sms:\+18556762419[?&]body=/)
+  await expect(cta).toHaveAttribute('href', /^sms:\+14155137211[?&]body=/)
   const related = article.locator('.geo-related a')
   if (route.path === '/guides') {
     const guideLinks = article.locator('nav.geo-guide-group a')
@@ -193,7 +193,7 @@ test.describe('GEO articles with JavaScript disabled', () => {
       await expect(page.locator('article.geo-page')).toContainText(route.answer)
       await expect(page.locator('.geo-body')).toHaveCSS('max-width', '720px')
       await expect(page.locator('.geo-body')).toHaveCSS('line-height', '32.4px')
-      await expect(page.locator('.geo-cta').getByRole('link', { name: 'Meet Oro' })).toHaveAttribute('href', /^sms:\+18556762419[?&]body=/)
+      await expect(page.locator('.geo-cta').getByRole('link', { name: 'Meet Oro' })).toHaveAttribute('href', /^sms:\+14155137211[?&]body=/)
     })
   }
 })
@@ -228,7 +228,7 @@ for (const width of [1440, 390]) {
     })
     await page.goto('/')
     await expect(page.locator('header a[href="/guides"]')).toHaveCount(0)
-    await expect(page.locator('header').getByRole('link', { name: 'find my next look', exact: true })).toHaveAttribute('href', /^sms:\+18556762419[?&]body=/)
+    await expect(page.locator('header').getByRole('link', { name: 'find my next look', exact: true })).toHaveAttribute('href', /^sms:\+14155137211[?&]body=/)
     await expect(page.locator('a[href="/research"], a[href^="/research/"]')).toHaveCount(0)
     await expect(page.locator('footer a[href="/guides"]')).toHaveCount(0)
     await expect(page.locator('footer').getByRole('link', { name: /^style guides$/i })).toHaveCount(0)

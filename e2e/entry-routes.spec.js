@@ -5,7 +5,7 @@ test('old referral parameters do not enter the text draft', async ({ page }) => 
   const cta = page.locator('.halo-cta--hero')
   await expect(cta).toHaveText('find my next look')
   const href = await cta.getAttribute('href')
-  expect(decodeURIComponent(href)).toMatch(/^sms:\+18556762419[?&]body=hey oro, let's get started!$/)
+  expect(decodeURIComponent(href)).toMatch(/^sms:\+14155137211[?&]body=hey oro, let's get started!$/)
   await cta.click()
   const dialog = page.getByRole('dialog', { name: "get oro's number" })
   await expect(dialog).toBeVisible()
@@ -21,7 +21,7 @@ test.describe('retired signup links', () => {
       await page.goto(path)
       expect(new URL(page.url()).pathname).toBe('/')
       await expect(page.locator('.halo-cta--hero')).toHaveText('find my next look')
-      await expect(page.locator('.halo-cta--hero')).toHaveAttribute('href', /^sms:\+18556762419[?&]body=/)
+      await expect(page.locator('.halo-cta--hero')).toHaveAttribute('href', /^sms:\+14155137211[?&]body=/)
     })
   }
 })
