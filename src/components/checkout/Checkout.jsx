@@ -103,7 +103,7 @@ export default function Checkout() {
   const discounted = offer?.first_month_discount_percent === 50 && !expired
   const remaining = discounted ? countdown(offer.launch_offer_ends_at, now) : null
   const textLink = getOroTextLink()
-  const title = isPrivateCheckout ? <>Getting dressed,<br /><em>made easier.</em></>
+  const title = isPrivateCheckout ? <><em>Good style</em> doesn’t have to be hard.</>
     : discounted ? <>A little<br />launch <em>gift.</em></> : <>Your next<br />good <em>outfit.</em></>
 
   return <div className="checkout-page halo-container">
