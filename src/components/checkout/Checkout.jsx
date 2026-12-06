@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { loadStripe } from '@stripe/stripe-js'
 import { CheckoutElementsProvider } from '@stripe/react-stripe-js/checkout'
-import { checkoutRequest, countdown, formatPrice, readCheckoutToken, stripeAppearance, startPublicCheckout, isPublicCheckoutToken, clearCheckoutToken } from '../../lib/checkout'
+import { checkoutRequest, countdown, formatPrice, readCheckoutToken, stripeAppearance, startPublicCheckout, isPublicCheckoutToken, isPrivateCheckoutToken, clearCheckoutToken } from '../../lib/checkout'
 import { getOroTextLink } from '../../lib/textOro'
 import CheckoutForm, { CheckoutFormSkeleton } from './CheckoutForm'
 import './Checkout.css'
@@ -99,15 +99,18 @@ export default function Checkout() {
     },
   }), [data?.client_secret])
   const paid = data && PAID_STATES.includes(data.status)
+  const isPrivateCheckout = Boolean(data) && isPrivateCheckoutToken(token.current)
   const discounted = offer?.first_month_discount_percent === 50 && !expired
   const remaining = discounted ? countdown(offer.launch_offer_ends_at, now) : null
   const textLink = getOroTextLink()
+  const title = isPrivateCheckout ? <><em>Good style</em> doesn’t have to be hard.</>
+    : discounted ? <>A little<br />launch <em>gift.</em></> : <>Your next<br />good <em>outfit.</em></>
 
   return <div className="checkout-page halo-container">
     <div className="checkout-layout">
       <section className="checkout-story">
         {loading && !data ? <div className="checkout-story-skeleton" aria-hidden="true"><span /><span /></div>
-          : <h1>{discounted ? <>A little<br />launch <em>gift.</em></> : <>Your next<br />good <em>outfit.</em></>}</h1>}
+          : <h1>{title}</h1>}
         {remaining && !loading && <div className="checkout-countdown">
           <p>Offer ends in</p>
           <div className="checkout-clock" role="timer" aria-label="Time until midnight Eastern Time on October 14">
@@ -122,7 +125,9 @@ export default function Checkout() {
           <h2>Getting you ready.</h2><p role="status">We’re confirming your payment and setting up your stylist.</p><button className="oro-button" onClick={() => { setPolls(0); refresh() }}>Check status</button>
         </> : loading && !data ? <CheckoutFormSkeleton /> : data?.status === 'checkout' ? <>
           {data.client_secret && stripe ? <CheckoutElementsProvider key={data.session_id} stripe={stripe} options={options}>
-            <CheckoutForm offer={offer} collectPhone={data.collect_phone === true} onAccept={acceptNotice} onPaid={() => { setChecking(true); setPolls(0); refresh() }} onExpired={() => refresh()} />
+            <CheckoutForm offer={offer} collectPhone={data.collect_phone === true}
+              showDiscountCode={!isPrivateCheckout} paymentLabel={isPrivateCheckout ? 'Upgrade my style' : undefined} onAccept={acceptNotice}
+              onPaid={() => { setChecking(true); setPolls(0); refresh() }} onExpired={() => refresh()} />
           </CheckoutElementsProvider> : <>
             <div className="checkout-price"><span>{formatPrice(offer.first_month_amount)}</span>{discounted && <del aria-label={`Regular price ${formatPrice(offer.amount)}`}>{formatPrice(offer.amount)}</del>}</div>
             {discounted ? <div className="checkout-discount">50% off your first month</div> : <p className="checkout-period">per month</p>}

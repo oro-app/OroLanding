@@ -30,8 +30,17 @@ export function clearCheckoutToken() {
 
 let entryPromise
 
+function checkoutClaims(token) {
+  try { return JSON.parse(atob(token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/'))) } catch { return null }
+}
+
 export function isPublicCheckoutToken(token) {
-  try { return JSON.parse(atob(token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/'))).aud === 'public-checkout' } catch { return false }
+  return checkoutClaims(token)?.aud === 'public-checkout'
+}
+
+export function isPrivateCheckoutToken(token) {
+  const claims = checkoutClaims(token)
+  return claims?.aud === 'public-checkout' && typeof claims.private_phone === 'string' && /^[0-9a-f]{64}$/.test(claims.private_phone)
 }
 
 export function startPublicCheckout() {
