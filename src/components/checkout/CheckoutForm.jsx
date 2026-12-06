@@ -17,7 +17,8 @@ export function CheckoutFormSkeleton({ includePrice = true }) {
   </>
 }
 
-export default function CheckoutForm({ offer, onPaid, onExpired, collectPhone = false, onAccept }) {
+export default function CheckoutForm({ offer, onPaid, onExpired, collectPhone = false, showDiscountCode = true,
+  paymentLabel = 'Meet my personal stylist', onAccept }) {
   const state = useCheckoutElements()
   const [email, setEmail] = useState('')
   const [phone, setPhone] = useState('')
@@ -83,19 +84,21 @@ export default function CheckoutForm({ offer, onPaid, onExpired, collectPhone = 
       <input className="oro-input" id="checkout-phone" type="tel" autoComplete="tel" value={phone}
         onChange={event => setPhone(event.target.value)} placeholder="(416) 555-0123" required maxLength={32} disabled={busy} /></>}
     <div className="checkout-payment"><PaymentElement options={{ layout: 'tabs', ...(collectPhone ? { fields: { billingDetails: { phone: 'never', email: 'never' } } } : {}) }} /></div>
-    <label className="checkout-label" htmlFor="checkout-discount">Discount code (optional)</label>
-    <div className="checkout-discount-field">
-      <input className="oro-input" id="checkout-discount" type="text" autoComplete="off" autoCapitalize="none" spellCheck={false}
-        value={discountCode} onChange={event => { setDiscountCode(event.target.value); setDiscountError('') }}
-        onKeyDown={event => { if (event.key === 'Enter') { event.preventDefault(); applyDiscount() } }}
-        aria-invalid={Boolean(discountError)} aria-describedby="checkout-discount-status" disabled={busy || applyingDiscount} />
-      <button className="oro-button" type="button" onClick={applyDiscount} disabled={busy || applyingDiscount || !discountCode.trim()}>
-        {applyingDiscount ? 'Applying…' : 'Apply'}
-      </button>
-    </div>
-    <div id="checkout-discount-status" role="status" aria-atomic="true">
-      {discountError ? <p className="checkout-error">{discountError}</p> : discountStatus && <p>{discountStatus}</p>}
-    </div>
+    {showDiscountCode && <>
+      <label className="checkout-label" htmlFor="checkout-discount">Discount code (optional)</label>
+      <div className="checkout-discount-field">
+        <input className="oro-input" id="checkout-discount" type="text" autoComplete="off" autoCapitalize="none" spellCheck={false}
+          value={discountCode} onChange={event => { setDiscountCode(event.target.value); setDiscountError('') }}
+          onKeyDown={event => { if (event.key === 'Enter') { event.preventDefault(); applyDiscount() } }}
+          aria-invalid={Boolean(discountError)} aria-describedby="checkout-discount-status" disabled={busy || applyingDiscount} />
+        <button className="oro-button" type="button" onClick={applyDiscount} disabled={busy || applyingDiscount || !discountCode.trim()}>
+          {applyingDiscount ? 'Applying…' : 'Apply'}
+        </button>
+      </div>
+      <div id="checkout-discount-status" role="status" aria-atomic="true">
+        {discountError ? <p className="checkout-error">{discountError}</p> : discountStatus && <p>{discountStatus}</p>}
+      </div>
+    </>}
     <p className="checkout-period">Due today: {total}<br /><span id="checkout-renewal">{checkoutRenewalText(state.checkout)}</span></p>
     <label className="checkout-consent">
       <input type="checkbox" checked={consent} onChange={event => setConsent(event.target.checked)} disabled={busy}
@@ -105,7 +108,7 @@ export default function CheckoutForm({ offer, onPaid, onExpired, collectPhone = 
     {collectPhone && <p className="checkout-messaging-notice" id="checkout-messaging-notice">Message frequency varies. Message and data rates may apply. Reply STOP to opt out or HELP for help.</p>}
     {error && <p className="checkout-error" role="alert">{error}</p>}
     <button className="oro-button oro-button--primary checkout-button" disabled={!consent || busy || applyingDiscount} type="submit">
-      {busy ? 'Confirming payment…' : 'Meet my personal stylist'}
+      {busy ? 'Confirming payment…' : paymentLabel}
     </button>
     <p className="checkout-fineprint">Secure payment by Stripe<br />
       <a href="/privacy" target="_blank" rel="noopener noreferrer">Privacy policy</a>

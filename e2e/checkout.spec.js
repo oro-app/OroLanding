@@ -141,6 +141,30 @@ test('checkout fits a narrow phone and keeps its typography on the Oro tokens', 
 
 const entryToken = `header.${Buffer.from(JSON.stringify({ aud: 'public-checkout' })).toString('base64url')}.signature`
 
+test('private checkout shows its headline and payment action without a discount field', async ({ page }) => {
+  const claims = { aud: 'public-checkout', private_phone: 'a'.repeat(64) }
+  const privateToken = `header.${Buffer.from(JSON.stringify(claims)).toString('base64url')}.signature`
+  await page.route('**/api/checkout?operation=entry-status', route => {
+    expect(route.request().headers().authorization).toBe(`Bearer ${privateToken}`)
+    const privateOffer = { ...offer, first_month_amount: 2000, first_month_discount_percent: 0, launch_offer_ends_at: null }
+    return route.fulfill({ json: { ...native, offer: privateOffer, collect_phone: true } })
+  })
+  await page.addInitScript(session => { window.checkoutInitialSession = session }, stripeSession(2000, 2000))
+  await page.goto(`/checkout#token=${privateToken}`)
+  await expect(page.getByRole('heading', { name: 'Getting dressed, made easier.' })).toBeVisible()
+  await page.reload()
+  await expect(page.getByRole('heading', { name: 'Getting dressed, made easier.' })).toBeVisible()
+  await expect(page.getByLabel('Phone number for texting Oro')).toBeVisible()
+  await expect(page.getByText('Due today: $20', { exact: false })).toBeVisible()
+  await expect(page.locator('#checkout-renewal')).toHaveText('Renews at $20/month until canceled.')
+  const upgrade = page.getByRole('button', { name: 'Upgrade my style' })
+  await expect(upgrade).toBeDisabled()
+  await page.getByRole('checkbox').check()
+  await expect(upgrade).toBeEnabled()
+  await expect(page.getByLabel('Discount code (optional)')).toHaveCount(0)
+  await expect(page.getByRole('button', { name: 'Apply', exact: true })).toHaveCount(0)
+})
+
 for (const [kind, savedToken, operation] of [
   ['public', entryToken, 'entry-status'],
   ['personal', token, 'status'],
@@ -222,6 +246,7 @@ test('public checkout requires a number on the payment screen and submits it to 
   })
   await page.goto('/checkout')
   await expect(page.getByText('Due today: $10')).toBeVisible()
+  await expect(page.getByLabel('Discount code (optional)')).toBeVisible()
   await page.getByLabel('Email').fill('synthetic@example.com')
   await expect(page.getByLabel('Phone number for texting Oro')).toHaveAttribute('required', '')
   await page.getByRole('checkbox').check()
