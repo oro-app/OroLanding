@@ -1,0 +1,48 @@
+vercel.json
+  s_64d1b72beeb2fa::t_a4cc4f314d7ec1 126-127
+src/App.jsx
+  s_64d1b72beeb2fa::t_00ff846786573f 2,58-59,82,92,134,163,212,215
+e2e/creator-referrals.spec.js
+  s_64d1b72beeb2fa::t_a4cc4f314d7ec1 2-4,8-23,25-49,53-63
+  s_64d1b72beeb2fa::t_3a995303d06e7f 24
+  s_64d1b72beeb2fa::t_9143c6b2ff5504 1,5-7,50-52
+src/lib/seo.js
+  s_64d1b72beeb2fa::t_a4cc4f314d7ec1 1,410-413
+scripts/generate-seo.mjs
+  s_64d1b72beeb2fa::t_a4cc4f314d7ec1 15,313-317,351
+vite.config.js
+  s_64d1b72beeb2fa::t_a4cc4f314d7ec1 7,21-24
+src/lib/textOro.js
+  s_64d1b72beeb2fa::t_00ff846786573f 1-2,7-13,15
+src/components/home/Home.css
+  s_64d1b72beeb2fa::t_a4cc4f314d7ec1 64-67
+test/entry-routes.test.js
+  s_64d1b72beeb2fa::t_a4cc4f314d7ec1 4,25,27,32
+  s_64d1b72beeb2fa::t_9143c6b2ff5504 26,28-31
+src/components/home/Home.jsx
+  s_64d1b72beeb2fa::t_00ff846786573f 5,43-67,134-135,146
+src/components/overlays/TextOroModal.jsx
+  s_64d1b72beeb2fa::t_a4cc4f314d7ec1 6,12,17,22-24,34
+src/lib/creatorReferrals.js
+  s_64d1b72beeb2fa::t_00ff846786573f 1-10
+src/components/home/HomeChrome.jsx
+  s_64d1b72beeb2fa::t_00ff846786573f 12,14-16,20,26,31,55,60,66
+src/components/layout/LandingFooter.jsx
+  s_64d1b72beeb2fa::t_a4cc4f314d7ec1 5,24
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "356d6d2902f4946beca9ec3d838d74afa17c15f7",
+  "prompts": {},
+  "sessions": {
+    "s_64d1b72beeb2fa": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a25421-7a2e-78b0-bebb-b05999c06486",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Sunny Wu <w.sunny0618@gmail.com>"
+    }
+  }
+}
