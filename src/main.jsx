@@ -7,7 +7,7 @@ import { injectOroFonts } from './lib/oroFonts.js'
 
 injectOroFonts()
 
-if (getRouteFromPath(window.location.pathname).type === 'creator-trial') {
+if (getRouteFromPath(window.location.pathname).type === 'creator-hub') {
   const navigation = window.performance.getEntriesByType('navigation')[0]
   if (navigation?.type === 'reload') {
     const previousRestoration = window.history.scrollRestoration

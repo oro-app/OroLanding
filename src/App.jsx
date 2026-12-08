@@ -25,7 +25,7 @@ const CheckoutPage = lazy(() => import('./components/checkout/Checkout'))
 const OrderPage = lazy(() => import('./components/order/Order'))
 const PuttyPage = lazy(() => import('./components/putty/Putty'))
 const CreatorPilotPage = lazy(() => import('./components/creator-pilot/CreatorPilot'))
-const CreatorTrialPage = lazy(() => import('./components/creator-trial/CreatorTrial'))
+const CreatorHubPage = lazy(() => import('./components/creator-trial/CreatorTrial'))
 
 export function getRouteFromPath(pathname = '/') {
   const path = pathname.replace(/\/+$/, '') || '/'
@@ -33,7 +33,7 @@ export function getRouteFromPath(pathname = '/') {
   if (path === '/checkout') return { type: 'checkout' }
   if (path === '/merch' || path === '/putty') return { type: 'merch' }
   if (path === '/creators' || path === '/creators/index.html') return { type: 'creators' }
-  if (path === '/creators/trial' || path === '/creators/trial/index.html') return { type: 'creator-trial' }
+  if (path === '/creators/hub' || path === '/creators/hub/index.html') return { type: 'creator-hub' }
   if (GEO_PATHS.includes(path)) return { type: 'geo', path }
   if (isFeedbackPath(path)) return { type: 'feedback' }
   const newsletterMatch = path.match(/^\/newsletter\/([^/]+)$/)
@@ -68,8 +68,8 @@ function App({ initialRoute }) {
   const isFeedback = route.type === 'feedback'
   const isCheckout = route.type === 'checkout' || route.type === 'merch' || route.type === 'order'
   const isCreatorPilot = route.type === 'creators'
-  const isCreatorTrial = route.type === 'creator-trial'
-  const isCreatorPage = isCreatorPilot || isCreatorTrial
+  const isCreatorHub = route.type === 'creator-hub'
+  const isCreatorPage = isCreatorPilot || isCreatorHub
   const isGeo = route.type === 'geo'
   const isBlog = route.type === 'newsletter' || route.type === 'journal' || route.type === 'about' || isGeo
   const isPrivateForm = isFeedback || isCheckout
@@ -154,12 +154,12 @@ function App({ initialRoute }) {
 
   return (
     <ThemeProvider defaultTheme="dark">
-      <div className={`oro-editorial ${isBlog || isCreatorTrial ? '' : 'oro-lowercase'} ${isHalo ? 'oro-theme halo-site' : 'min-h-screen overflow-x-clip'}${route.type === 'checkout' ? ' oro-checkout-route' : ''}`} style={isHalo ? undefined : { background: 'var(--color-bg)' }}>
+      <div className={`oro-editorial ${isBlog || isCreatorHub ? '' : 'oro-lowercase'} ${isHalo ? 'oro-theme halo-site' : 'min-h-screen overflow-x-clip'}${route.type === 'checkout' ? ' oro-checkout-route' : ''}`} style={isHalo ? undefined : { background: 'var(--color-bg)' }}>
         {isHalo && <a className="halo-skip-link" href="#main">Skip to content</a>}
-        {!isFeedback && (isHalo ? <HomeHeader showCta={!isCheckout && !isCreatorTrial} /> : <SiteHeader />)}
+        {!isFeedback && (isHalo ? <HomeHeader showCta={!isCheckout && !isCreatorHub} /> : <SiteHeader />)}
         <main id="main" tabIndex={-1}>
-          {isCreatorTrial ? (
-            <Suspense fallback={null}><CreatorTrialPage /></Suspense>
+          {isCreatorHub ? (
+            <Suspense fallback={null}><CreatorHubPage /></Suspense>
           ) : isCreatorPilot ? (
             <Suspense fallback={null}><CreatorPilotPage /></Suspense>
           ) : route.type === 'order' ? (

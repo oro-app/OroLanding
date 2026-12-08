@@ -9,12 +9,10 @@ import ButtonArrow from '../ButtonArrow'
 import GoldBackground from '../GoldBackground'
 import { HomeCta } from '../home/HomeChrome'
 import '../creator-pilot/CreatorPilot.css'
-import { audiences, evaluation, features, journey, resourceLibraryUrl, resources, timeline, videoIdeasUrl } from './trialContent'
+import { audiences, features, journey, resourceLibraryUrl, resources, videoIdeasUrl } from './trialContent'
 import './CreatorTrial.css'
 
-const email = 'sunny@askoro.now'
-const contactUrl = `mailto:${email}`
-const accessUrl = `${contactUrl}?subject=${encodeURIComponent('Create with oro trial access')}&body=${encodeURIComponent('Hi Sunny,\r\n\r\nI’d like complimentary access to oro for my creator trial.\r\n\r\nEmail address: \r\niMessage phone number (including country code): \r\n\r\nThanks!')}`
+const contactUrl = 'mailto:sunny@askoro.now'
 
 const sections = {
   welcome: 'Welcome',
@@ -23,15 +21,12 @@ const sections = {
   audience: 'Who we’re creating for',
   direction: 'Creative direction',
   resources: 'Creative resources',
-  evaluation: 'Evaluation',
-  'your-trial': 'Trial instructions and timeline',
 }
 
 const contentsLabels = {
   showcase: 'What to showcase',
   audience: 'Audience',
   resources: 'Resources',
-  'your-trial': 'Your trial',
 }
 
 const journeyImages = {
@@ -64,14 +59,6 @@ const featureOutcomes = [
   ['Conversational styling', 'Have a personal stylist you can text whenever you need help.'],
   ['Shopping advice', 'Make more intentional clothing purchases.'],
   ['iMessage', 'Outsource styling decisions without downloading another app.'],
-]
-
-const postingRequirements = [
-  'Publish at least one short-form video featuring oro on TikTok or Instagram Reels. Additional attempts are optional.',
-  'Make your submitted video publicly accessible.',
-  'Use organic distribution only. Paid promotion, purchased views, and artificial engagement are prohibited.',
-  'Keep your submitted video live throughout the assessment window.',
-  'Meet the posting and analytics submission deadlines.',
 ]
 
 function Section({ id, children }) {
@@ -131,8 +118,8 @@ export default function CreatorTrial() {
           <Heading as="h1" variant="display" id="welcome-title" className="pilot-title">
             Welcome to<br />Create with oro! <span className="trial-heart" aria-hidden="true">💜</span>
           </Heading>
-          <Text muted className="pilot-lede">We’re so excited to have you here! You were shortlisted for a reason, and we want to give you everything you need to make your best video.</Text>
-          <Text muted className="trial-hero-copy">Your trial package brings together what you need to understand oro, find a creative angle, use the resources, and complete your trial.</Text>
+          <Text muted className="pilot-lede">You’re officially part of the oro creator program! We’re so excited to see what you make.</Text>
+          <Text muted className="trial-hero-copy">Bookmark this hub for creative direction, product demos, scripts, and assets you can use throughout the program.</Text>
           <div className="trial-actions">
             <a className="oro-button oro-button--primary halo-cta" href={resourceLibraryUrl} target="_blank" rel="noreferrer">
               Creative Resource Library
@@ -262,97 +249,12 @@ export default function CreatorTrial() {
           <ResourceLink href={videoIdeasUrl}>Explore video ideas &amp; scripts</ResourceLink>
         </div>
         <Text muted className="trial-resource-note" data-trial-reveal="">When adapting a reference, use your own or appropriately licensed materials. Feel free to edit supplied demo clips and present them as product demonstrations.</Text>
-        <div className="pilot-pay trial-block trial-callout" data-trial-reveal="">
-          <Heading as="h3" variant="title">Want to try oro yourself?</Heading>
-          <Text muted>We’re happy to give you complimentary access throughout your trial. Try styling an outfit or capture your own footage.</Text>
-          <div className="trial-list-group">
-            <Text muted>Send both details to <a href={contactUrl}>{email}</a>.</Text>
-            <Bullets items={['Your email address', 'Your iMessage phone number, including country code']} />
-          </div>
-          <Text muted>Just say you’d like access and I’ll get you set up.</Text>
-          <div className="trial-actions"><HomeCta place="closer" href={accessUrl} showIcon={false}>Request access</HomeCta></div>
-        </div>
         <div className="trial-block trial-list-group" data-trial-reveal="">
           <Heading as="h3" variant="subheading" className="trial-subtitle">We’re here to help you succeed 💜</Heading>
-          <Text muted>You were shortlisted for a reason. I see potential in your content and want to help you make the best video you can.</Text>
           <Text muted>Reach out for product demos, a specific screenshot, brand assets, brainstorming, creative feedback, or help filming. If you need something you can’t find in the library, just ask!</Text>
+          <div className="trial-actions"><HomeCta place="closer" href={contactUrl} showIcon={false}>Contact Sunny</HomeCta></div>
         </div>
       </Section>
-
-      <Section id="evaluation">
-        <div className="trial-grid">
-          {evaluation.map(({ title, weight, criteria }) => (
-            <div className="pilot-pay trial-card trial-evaluation" key={title} data-trial-reveal="">
-              <Heading as="h3" variant="subheading">{title} <span>{weight}%</span></Heading>
-              <dl>
-                {criteria.map(criterion => (
-                  <div key={criterion.title}>
-                    <dt>{criterion.title} <span>{criterion.weight}%</span></dt>
-                    <dd>{criterion.description}</dd>
-                  </div>
-                ))}
-              </dl>
-            </div>
-          ))}
-        </div>
-      </Section>
-
-      <Section id="your-trial">
-        <div className="trial-block trial-list-group" data-trial-reveal="">
-          <Heading as="h3" variant="subheading" className="trial-subtitle">Posting requirements</Heading>
-          <Bullets items={postingRequirements} />
-          <Text muted>We encourage you to use your existing account and audience, but that’s optional. The video’s performance is our biggest priority.</Text>
-          <Text muted>You can publish whenever you think is best within your trial window, without draft approval.</Text>
-        </div>
-        <div className="trial-block trial-list-group">
-          <Heading as="h3" variant="subheading" className="trial-subtitle" data-trial-reveal="">Timeline</Heading>
-          <ol className="pilot-list trial-timeline">
-            {timeline.map(([isoDate, displayDate, description]) => (
-              <li key={isoDate} data-trial-reveal="">
-                <time dateTime={isoDate}>{displayDate}</time>
-                <Text muted>{description}</Text>
-              </li>
-            ))}
-          </ol>
-        </div>
-        <div className="trial-block">
-          <Heading as="h3" variant="subheading" className="trial-subtitle" data-trial-reveal="">How to submit</Heading>
-          <ol className="pilot-list trial-numbered">
-            <li data-trial-reveal="">
-              <span className="trial-step-number" aria-hidden="true">01</span>
-              <div>
-                <Heading as="h4" variant="subheading">Select your video</Heading>
-                <Text muted>If you made multiple videos, choose one for evaluation with the criteria above in mind. If you cross-posted the same video, choose one platform’s post.</Text>
-              </div>
-            </li>
-            <li data-trial-reveal="">
-              <span className="trial-step-number" aria-hidden="true">02</span>
-              <div>
-                <Heading as="h4" variant="subheading">Submit your video link</Heading>
-                <Text muted>Reply to your original email thread or email <a href={contactUrl}>{email}</a> with the published link to your selected video.</Text>
-              </div>
-            </li>
-            <li data-trial-reveal="">
-              <span className="trial-step-number" aria-hidden="true">03</span>
-              <div className="trial-list-group">
-                <Heading as="h4" variant="subheading">Submit your analytics</Heading>
-                <Text muted>Capture unaltered screenshots of your video’s native platform analytics 48 hours after publication and send them to the same email address.</Text>
-                <Bullets items={['Views', 'Audience retention data', 'Shares']} />
-              </div>
-            </li>
-          </ol>
-          <Text muted data-trial-reveal="">We’ll evaluate one video per creator.</Text>
-        </div>
-      </Section>
-
-      <section className="pilot-section pilot-container trial-closer" aria-labelledby="trial-closer-title" data-trial-reveal="">
-        <Heading as="h2" variant="title" id="trial-closer-title">Let’s create! 💜</Heading>
-        <div className="trial-copy">
-          <Text muted>Have a question, need a specific resource, or want complimentary access to oro? Email <a href={contactUrl}>{email}</a> anytime.</Text>
-          <Text muted>We’re genuinely excited to see what you create. Have fun with it, experiment, and make it your own!</Text>
-        </div>
-        <div className="trial-actions"><HomeCta place="closer" href={contactUrl} showIcon={false}>Contact Sunny</HomeCta></div>
-      </section>
     </div>
   )
 }

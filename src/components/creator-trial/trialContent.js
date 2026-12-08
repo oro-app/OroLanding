@@ -144,34 +144,3 @@ export const resources = [
     href: 'https://drive.google.com/drive/folders/1yStYZJD3wv8PkMZ4zex9eVjRnujYQHEg',
   },
 ]
-
-export const evaluation = [
-  {
-    title: 'Performance',
-    weight: 65,
-    criteria: [
-      { title: 'Views', weight: 40, description: 'Organic views 48 hours after posting.' },
-      { title: 'Audience retention', weight: 15, description: 'How well your video holds attention, based on available platform analytics.' },
-      { title: 'Shares', weight: 10, description: 'How often viewers share the video relative to its view count.' },
-    ],
-  },
-  {
-    title: 'Creative execution',
-    weight: 35,
-    criteria: [
-      { title: 'Hook', weight: 10, description: 'How your opening uses visuals, text, delivery, and timing to grab attention.' },
-      { title: 'Delivery', weight: 10, description: 'How natural, convincing, and engaging your delivery feels.' },
-      { title: 'Pacing & editing', weight: 10, description: 'How well the edit flows, holds attention, and keeps the story clear.' },
-      { title: 'Visuals', weight: 5, description: 'How clear, well-framed, and easy to read your footage is.' },
-    ],
-  },
-]
-
-export const timeline = [
-  ['2026-11-26', 'November 26', 'Sign your Trial Agreement by 11:59 PM ET.'],
-  ['2026-12-03', 'December 3', 'Final deadline to publish your trial video and submit its link.'],
-  ['2026-12-05', 'December 5', 'Final deadline to submit your 48-hour analytics.'],
-  ['2026-12-06', 'December 6', 'Selection decisions communicated.'],
-  ['2026-12-07', 'December 7', 'Selected creators accept their offers.'],
-  ['2026-12-08', 'December 8', 'Creator program begins!'],
-]
