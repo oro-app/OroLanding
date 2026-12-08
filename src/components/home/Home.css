@@ -61,6 +61,10 @@ body:has(.halo-site) { background: var(--oro-color-canvas) !important; }
 .home-panel .oro-heading--title { max-width: 460px; }
 .home-description { margin-top: var(--oro-space-6); max-width: 440px; text-wrap: pretty; }
 .home-action { display: flex; flex-direction: column; align-items: flex-start; width: fit-content; max-width: 100%; margin-top: var(--oro-space-8); }
+.home-referral-fallback { align-self: center; margin-top: var(--oro-space-4); font-size: var(--oro-type-support-size); }
+.home-referral-fallback summary, .home-referral-fallback button { cursor: pointer; }
+.home-referral-fallback p { margin-block: var(--oro-space-2); }
+.home-referral-fallback button { color: inherit; text-decoration: underline; }
 .home-beta-note { margin-top: var(--oro-space-1); text-align: center; }
 .home-pull { margin-top: var(--oro-space-6); }
 .home-feature { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "copy media"; align-items: center; gap: clamp(32px, 6vw, 96px); padding-block: clamp(24px, 3vw, 40px); }

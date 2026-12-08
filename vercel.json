@@ -123,6 +123,8 @@
     { "source": "/manifesto", "destination": "/honestly",        "permanent": true }
   ],
   "rewrites": [
+    { "source": "/r/:creator(mikayla|rehan|rohan)", "destination": "/r/:creator/index.html" },
+    { "source": "/r/:creator(mikayla|rehan|rohan)/", "destination": "/r/:creator/index.html" },
     { "source": "/creators", "destination": "/creators/index.html" },
     { "source": "/creators/", "destination": "/creators/index.html" },
     { "source": "/creators/hub", "destination": "/creators/hub/index.html" },

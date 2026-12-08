@@ -3,22 +3,25 @@ import { useEffect, useId, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import oroTexting from '../../assets/mascot/oro_texting.webp'
 import { trackEvent } from '../../lib/analytics'
+import { creatorReferralPath } from '../../lib/creatorReferrals'
 import { getOroTextLink, ORO_TEXT_NUMBER_DISPLAY } from '../../lib/textOro'
 import MessagesIcon from '../MessagesIcon'
 
 const FOCUSABLE = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
 
-export default function TextOroModal({ open, onClose, source }) {
+export default function TextOroModal({ open, onClose, source, creatorReferral }) {
   const titleId = useId()
   const dialogRef = useRef(null)
   const closeRef = useRef(null)
   const [qrCode, setQrCode] = useState('')
-  const smsLink = getOroTextLink()
+  const smsLink = getOroTextLink(undefined, creatorReferral)
 
   useEffect(() => {
     if (!open) return undefined
     let active = true
-    QRCode.toDataURL(smsLink, {
+    const referralPath = creatorReferralPath(creatorReferral)
+    const target = referralPath ? new URL(referralPath, window.location.href).href : smsLink
+    QRCode.toDataURL(target, {
       color: { dark: '#0B0B0B', light: '#FFFDF8' },
       errorCorrectionLevel: 'M',
       margin: 1,
@@ -28,7 +31,7 @@ export default function TextOroModal({ open, onClose, source }) {
     }).catch(() => {})
     trackEvent('text_handoff_open', { location: source, method: 'qr_modal' })
     return () => { active = false }
-  }, [open, smsLink, source])
+  }, [open, smsLink, source, creatorReferral])
 
   useEffect(() => {
     if (!open) return undefined

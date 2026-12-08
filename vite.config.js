@@ -4,6 +4,7 @@ import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import mdx from '@mdx-js/rollup'
 import checkoutDev from './scripts/checkout-dev.js'
+import { creatorReferralFromPath } from './src/lib/creatorReferrals.js'
 import { ROUTE_SEO } from './src/lib/seo.js'
 
 const creatorsSeo = ROUTE_SEO.creators
@@ -17,7 +18,10 @@ const legalPagePlugin = {
   configurePreviewServer(server) {
     server.middlewares.use((req, _res, next) => {
       const pathname = req.url.split('?')[0]
-      if (['/feedback', '/checkout', creatorsSeo.path].includes(pathname)) req.url = req.url.replace(pathname, `${pathname}/`)
+      const referralPath = creatorReferralFromPath(pathname) && !pathname.endsWith('/') && !pathname.endsWith('.html')
+      if (referralPath || ['/feedback', '/checkout', creatorsSeo.path].includes(pathname)) {
+        req.url = req.url.replace(pathname, `${pathname}/`)
+      }
       next()
     })
   },

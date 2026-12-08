@@ -1,6 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
+import { creatorReferralFromPath } from '../src/lib/creatorReferrals.js'
 import { getOroTextLink, ORO_FIRST_MESSAGE } from '../src/lib/textOro.js'
 
 const config = JSON.parse(await readFile(new URL('../vercel.json', import.meta.url), 'utf8'))
@@ -19,5 +20,13 @@ test('phone links contain the same greeting without invitation metadata', () => 
   for (const [agent, separator] of [['iPhone', '&'], ['Android', '?']]) {
     const link = getOroTextLink(agent, 'https://askoro.now/invite?ref=retired')
     assert.equal(link, `sms:+14155137211${separator}body=${encodeURIComponent(ORO_FIRST_MESSAGE)}`)
+  }
+})
+
+test('approved creator paths supply Android drafts with their own code', () => {
+  for (const creator of ['mikayla', 'rehan', 'rohan']) {
+    assert.equal(creatorReferralFromPath(`/r/${creator}`), creator)
+    const message = encodeURIComponent(`${ORO_FIRST_MESSAGE} ref ${creator.toUpperCase()}`)
+    assert.equal(getOroTextLink('Android', creator), `sms:+14155137211?body=${message}`)
   }
 })

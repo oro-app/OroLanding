@@ -1,4 +1,5 @@
 import { lazy, Suspense, useEffect } from 'react'
+import { creatorReferralFromPath } from './lib/creatorReferrals.js'
 import { isFeedbackPath } from './lib/feedbackSession.js'
 import { GEO_PATHS } from './lib/geoRoutes.js'
 import Home from './components/home/Home'
@@ -54,7 +55,8 @@ export function getRouteFromPath(pathname = '/') {
   if (path === '/contact')         return { type: 'contact' }
   if (path === '/about')           return { type: 'about' }
 
-  return { type: 'home' }
+  const creatorReferral = creatorReferralFromPath(path)
+  return creatorReferral ? { type: 'home', creatorReferral } : { type: 'home' }
 }
 
 function getBrowserRoute() {
@@ -77,6 +79,7 @@ function App({ initialRoute }) {
   const pageViewParams = {
     route_type: route.type,
     ...(route.slug ? { newsletter_slug: route.slug } : {}),
+    ...(route.creatorReferral ? { creator_id: route.creatorReferral } : {}),
   }
 
   useEffect(() => {
@@ -86,7 +89,7 @@ function App({ initialRoute }) {
       initAnalytics()
       trackPageView(pageViewParams)
     }
-  }, [route.slug, route.type])
+  }, [route.creatorReferral, route.slug, route.type])
 
   useEffect(() => {
     if ((isCheckout && route.type !== 'order') || isCreatorPage) return
@@ -128,6 +131,7 @@ function App({ initialRoute }) {
       trackPageView({
         route_type: nextRoute.type,
         ...(nextRoute.slug ? { newsletter_slug: nextRoute.slug } : {}),
+        ...(nextRoute.creatorReferral ? { creator_id: nextRoute.creatorReferral } : {}),
       })
     }
 
@@ -156,7 +160,7 @@ function App({ initialRoute }) {
     <ThemeProvider defaultTheme="dark">
       <div className={`oro-editorial ${isBlog || isCreatorHub ? '' : 'oro-lowercase'} ${isHalo ? 'oro-theme halo-site' : 'min-h-screen overflow-x-clip'}${route.type === 'checkout' ? ' oro-checkout-route' : ''}`} style={isHalo ? undefined : { background: 'var(--color-bg)' }}>
         {isHalo && <a className="halo-skip-link" href="#main">Skip to content</a>}
-        {!isFeedback && (isHalo ? <HomeHeader showCta={!isCheckout && !isCreatorHub} /> : <SiteHeader />)}
+        {!isFeedback && (isHalo ? <HomeHeader showCta={!isCheckout && !isCreatorHub} creatorReferral={route.creatorReferral} /> : <SiteHeader />)}
         <main id="main" tabIndex={-1}>
           {isCreatorHub ? (
             <Suspense fallback={null}><CreatorHubPage /></Suspense>
@@ -205,10 +209,10 @@ function App({ initialRoute }) {
               <AboutPage />
             </Suspense>
           ) : (
-            <Home />
+            <Home creatorReferral={route.creatorReferral} />
           )}
         </main>
-        {isHalo && !isFeedback && (!isCheckout || route.type === 'order') && <LandingFooter landing={isHome || isCreatorPilot || route.type === 'order'} />}
+        {isHalo && !isFeedback && (!isCheckout || route.type === 'order') && <LandingFooter landing={isHome || isCreatorPilot || route.type === 'order'} creatorReferral={route.creatorReferral} />}
         {(!isCheckout || route.type === 'order') && !isCreatorPage && <CookieConsent halo={isHalo} pageViewParams={pageViewParams} />}
       </div>
     </ThemeProvider>
