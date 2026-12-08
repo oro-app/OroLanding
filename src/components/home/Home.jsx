@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from 'react'
 import '../GoldBackground.css'
 import { Heading, Text } from 'oro-kit'
 import { HomeCta } from './HomeChrome'
-import { getOroStarterText, ORO_TEXT_NUMBER_DISPLAY } from '../../lib/textOro'
 import { useHomeMotion } from './useHomeMotion'
 import DesignerChat from './DesignerChat'
 import DesignerFeatures, { DesignerRibbon } from './DesignerFeatures'
@@ -40,31 +39,7 @@ const FEATURES = [
     height: 1500,
   },
 ]
-function CreatorTextFallback({ creatorReferral }) {
-  const starterText = getOroStarterText(creatorReferral)
-  const [copyStatus, setCopyStatus] = useState('')
-
-  const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(starterText)
-      setCopyStatus('copied')
-    } catch {
-      setCopyStatus('select the text above to copy it')
-    }
-  }
-
-  return (
-    <details className="home-referral-fallback">
-      <summary>can’t open messages?</summary>
-      <p>send this to {ORO_TEXT_NUMBER_DISPLAY}</p>
-      <p><strong>{starterText}</strong></p>
-      <button type="button" onClick={copy}>copy starter text</button>
-      {copyStatus && <p role="status">{copyStatus}</p>}
-    </details>
-  )
-}
-
-export default function Home({ creatorReferral }) {
+export default function Home() {
   const motionRef = useHomeMotion()
   const heroRef = useRef(null)
   const viewedSectionsRef = useRef(new Set())
@@ -131,8 +106,7 @@ export default function Home({ creatorReferral }) {
                 personalized outfit advice for your closet, your style, and your plans.
               </Text>
               <div className="home-action">
-                <HomeCta place="hero" className="home-enter" creatorReferral={creatorReferral}>find my next look</HomeCta>
-                {creatorReferral && <CreatorTextFallback creatorReferral={creatorReferral} />}
+                <HomeCta place="hero" className="home-enter">find my next look</HomeCta>
               </div>
             </div>
           </section>
@@ -143,7 +117,7 @@ export default function Home({ creatorReferral }) {
         <OutfitGallery />
       </div>
       <div className={`home-floating-cta${showFloatingCta ? ' home-floating-cta--visible' : ''}`} inert={showFloatingCta ? undefined : ''}>
-        <HomeCta place="floating" creatorReferral={creatorReferral}>find my next look</HomeCta>
+        <HomeCta place="floating">find my next look</HomeCta>
       </div>
     </div>
   )

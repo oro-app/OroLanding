@@ -109,6 +109,8 @@
     }
   ],
   "redirects": [
+    { "source": "/r/:creator(mikayla|rehan|rohan)", "destination": "/?utm_source=:creator&utm_medium=creator&utm_campaign=creator_pilot", "permanent": false },
+    { "source": "/r/:creator(mikayla|rehan|rohan)/", "destination": "/?utm_source=:creator&utm_medium=creator&utm_campaign=creator_pilot", "permanent": false },
     { "source": "/beta/:path*", "destination": "/", "permanent": true },
     { "source": "/invite", "destination": "/", "permanent": true },
     { "source": "/tester/referrals", "destination": "/", "permanent": true },
@@ -123,8 +125,6 @@
     { "source": "/manifesto", "destination": "/honestly",        "permanent": true }
   ],
   "rewrites": [
-    { "source": "/r/:creator(mikayla|rehan|rohan)", "destination": "/r/:creator/index.html" },
-    { "source": "/r/:creator(mikayla|rehan|rohan)/", "destination": "/r/:creator/index.html" },
     { "source": "/creators", "destination": "/creators/index.html" },
     { "source": "/creators/", "destination": "/creators/index.html" },
     { "source": "/creators/hub", "destination": "/creators/hub/index.html" },

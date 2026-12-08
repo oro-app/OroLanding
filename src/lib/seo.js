@@ -1,4 +1,3 @@
-import { creatorReferralPath } from './creatorReferrals.js'
 import { PRODUCT_FAQS } from './faqs.js'
 import { getGeoPage, isIndexableGeoPage } from './geoContent.js'
 import { ORO_DESCRIPTION } from './geoRoutes.js'
@@ -407,10 +406,7 @@ export function getSeoForRoute(route, newsletter) {
     }
   }
 
-  const referralPath = creatorReferralPath(route?.creatorReferral)
-  const page = referralPath
-    ? { ...ROUTE_SEO.home, path: referralPath, noindex: true }
-    : ROUTE_SEO[route?.type] || ROUTE_SEO.home
+  const page = ROUTE_SEO[route?.type] || ROUTE_SEO.home
   const extras = []
 
   if (route?.type === 'home') extras.push(makeTextStylistJsonLd())

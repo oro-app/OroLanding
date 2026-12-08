@@ -1,18 +1,10 @@
-import { CREATOR_REFERRALS } from './creatorReferrals.js'
-
 export const ORO_TEXT_NUMBER = '+14155137211'
 export const ORO_TEXT_NUMBER_DISPLAY = '+1 (415) 513-7211'
 export const ORO_FIRST_MESSAGE = 'hey oro, let\'s get started!'
 
-export function getOroStarterText(creatorReferral) {
-  return CREATOR_REFERRALS.includes(creatorReferral)
-    ? `${ORO_FIRST_MESSAGE} ref ${creatorReferral.toUpperCase()}`
-    : ORO_FIRST_MESSAGE
-}
-
-export function getOroTextLink(userAgent = typeof navigator === 'undefined' ? '' : navigator.userAgent, creatorReferral) {
+export function getOroTextLink(userAgent = typeof navigator === 'undefined' ? '' : navigator.userAgent) {
   const apple = /iPhone|iPad|iPod|Macintosh/.test(userAgent)
-  return `sms:${ORO_TEXT_NUMBER}${apple ? '&' : '?'}body=${encodeURIComponent(getOroStarterText(creatorReferral))}`
+  return `sms:${ORO_TEXT_NUMBER}${apple ? '&' : '?'}body=${encodeURIComponent(ORO_FIRST_MESSAGE)}`
 }
 
 export function isMobileMessagingDevice() {

@@ -12,7 +12,6 @@ import {
   absoluteUrl,
   getSeoForRoute,
 } from '../src/lib/seo.js'
-import { CREATOR_REFERRALS } from '../src/lib/creatorReferrals.js'
 import { GEO_PAGES, isIndexableGeoPage } from '../src/lib/geoContent.js'
 import { GEO_PATHS, ORO_DESCRIPTION } from '../src/lib/geoRoutes.js'
 
@@ -310,11 +309,6 @@ async function main() {
     await writeRoute(routeTemplate, seo, appHtml)
   }
 
-  for (const creatorReferral of CREATOR_REFERRALS) {
-    const seo = getSeoForRoute({ type: 'home', creatorReferral })
-    await writeRoute(template, seo, await render(seo.path))
-  }
-
   for (const type of STATIC_PAGE_TYPES) {
     const seo = getSeoForRoute({ type })
     const staticPath = path.join(distDir, `${seo.path.replace(/^\/+/, '')}.html`)
@@ -348,7 +342,7 @@ async function main() {
   await writeLlms(newsletters)
   await fs.rm(serverDir, { recursive: true, force: true })
 
-  console.log(`Prerendered ${APP_ROUTE_TYPES.length + CREATOR_REFERRALS.length + newsletters.length + GEO_PAGES.length} React routes, enriched ${STATIC_PAGE_TYPES.length} static pages, and generated sitemap.xml + llms.txt.`)
+  console.log(`Prerendered ${APP_ROUTE_TYPES.length + newsletters.length + GEO_PAGES.length} React routes, enriched ${STATIC_PAGE_TYPES.length} static pages, and generated sitemap.xml + llms.txt.`)
 }
 
 main().catch((error) => {
