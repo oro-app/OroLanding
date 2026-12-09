@@ -23,7 +23,10 @@
     </section>
     <div class="toolbar">
       <div class="search-field"><input id="search" type="search" aria-label="Search your clothes" placeholder="Search your clothes" maxlength="200"></div>
+      <button id="add-photos" type="button">Add pieces</button>
+      <input id="photo-input" type="file" accept="image/*" multiple hidden>
     </div>
+    <p id="upload-status" role="status"></p>
     <div class="categories" id="categories" role="group" aria-label="Clothing categories"></div>
     <div id="grid" class="grid"></div>
   </main>

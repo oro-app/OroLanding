@@ -8,7 +8,7 @@ function response() {
 }
 
 test('rejects unsupported methods and malformed credentials without contacting backend', async () => {
-  for (const [method, authorization, expected] of [['POST', '', 405], ['GET', '', 401], ['GET', 'Bearer short', 401]]) {
+  for (const [method, authorization, expected] of [['PUT', '', 405], ['POST', '', 401], ['GET', '', 401], ['GET', 'Bearer short', 401]]) {
     const res = response()
     await handler({ method, headers: { authorization }, query: {} }, res)
     assert.equal(res.code, expected)
@@ -84,4 +84,47 @@ test('all new forwards an authenticated review dismissal and rejects mixed targe
     assert.equal(rejected.code, 400)
   }
   assert.equal(fetch.mock.callCount(), 1)
+})
+
+test('POST rebuilds the photos as multipart for the upload endpoint', async t => {
+  t.mock.method(globalThis, 'fetch', async (url, options) => {
+    assert.equal(url.pathname, '/closet-link/uploads')
+    assert.equal(url.search, '')
+    assert.equal(options.method, 'POST')
+    assert.equal(options.headers.Authorization, `Bearer ${'a'.repeat(43)}`)
+    assert.equal(options.headers['Content-Type'], undefined)
+    const photos = options.body.getAll('photos')
+    assert.deepEqual(await Promise.all(photos.map(photo => photo.text())), ['one', 'two'])
+    assert.deepEqual(photos.map(photo => photo.type), ['image/jpeg', 'image/jpeg'])
+    return { ok: true, status: 202, headers: new Headers(), json: async () => ({ status: 'queued', photos: 2 }) }
+  })
+  const res = response()
+  const photos = ['one', 'two'].map(text => Buffer.from(text).toString('base64'))
+  await handler({ method: 'POST', headers: { authorization: `Bearer ${'a'.repeat(43)}` }, query: {}, body: { photos } }, res)
+  assert.equal(res.code, 202)
+  assert.deepEqual(res.body, { status: 'queued', photos: 2 })
+})
+
+test('POST passes upload refusals through so the page can explain them', async t => {
+  t.mock.method(globalThis, 'fetch', async () => ({ ok: false, status: 409, headers: new Headers() }))
+  const res = response()
+  await handler({ method: 'POST', headers: { authorization: `Bearer ${'a'.repeat(43)}` }, query: {}, body: { photos: ['b25l'] } }, res)
+  assert.equal(res.code, 409)
+})
+
+test('malformed uploads never reach upstream', async t => {
+  const fetch = t.mock.method(globalThis, 'fetch', async () => { throw new Error('Unexpected fetch') })
+  for (const [body, query] of [
+    [{ photos: [] }, {}],
+    [{ photos: Array(11).fill('b25l') }, {}],
+    [{ photos: ['not base64!'] }, {}],
+    [{ photos: ['b25l'], user_id: 'other' }, {}],
+    ['{not json', {}],
+    [{ photos: ['b25l'] }, { item_id: '12345678-1234-1234-1234-123456789abc' }],
+  ]) {
+    const res = response()
+    await handler({ method: 'POST', headers: { authorization: `Bearer ${'a'.repeat(43)}` }, query, body }, res)
+    assert.equal(res.code, 400)
+  }
+  assert.equal(fetch.mock.callCount(), 0)
 })
