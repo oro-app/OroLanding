@@ -24,6 +24,14 @@ const server = await createServer({
           return res.end(JSON.stringify({ error: 'Use the local mock link printed in the terminal.' }))
         }
         if (req.method === 'GET') return res.end(JSON.stringify({ items, expires_at: Math.floor(Date.now() / 1000) + 3600 }))
+        if (req.method === 'POST') {
+          let body = ''
+          for await (const chunk of req) body += chunk
+          const photos = JSON.parse(body).photos
+          console.log(`Mock upload: ${photos.length} photos, ${photos.reduce((sum, photo) => sum + photo.length, 0)} base64 bytes`)
+          res.statusCode = 202
+          return res.end(JSON.stringify({ status: 'queued', photos: photos.length }))
+        }
         const item = items.find(item => item.id === url.searchParams.get('item_id'))
         if (!item) { res.statusCode = 404; return res.end('{}') }
         if (req.method === 'DELETE') {
