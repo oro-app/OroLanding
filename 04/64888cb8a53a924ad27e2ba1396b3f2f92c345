@@ -1,0 +1,31 @@
+public/closet/closet.css
+  s_f7092fe2ac10a3::t_2a8528638e7f69 89-119
+e2e/closet-upload.spec.js
+  s_f7092fe2ac10a3::t_4f1880dd5e7a75 11-32
+public/closet/index.html
+  s_f7092fe2ac10a3::t_2a8528638e7f69 15-25
+public/closet/text-oro-qr.svg
+  s_f7092fe2ac10a3::t_bab22aff6fbe55 1
+test/entry-routes.test.js
+  s_f7092fe2ac10a3::t_4f1880dd5e7a75 4-5,25-34
+  s_f7092fe2ac10a3::t_c55d7ba3c55a36 35
+public/closet/closet.js
+  s_f7092fe2ac10a3::t_2a8528638e7f69 3-10,43-45,47-49,382-396
+  s_f7092fe2ac10a3::t_4f1880dd5e7a75 46
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "0464888cb8a53a924ad27e2ba1396b3f2f92c345",
+  "prompts": {},
+  "sessions": {
+    "s_f7092fe2ac10a3": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a25ba1-0877-79b2-a2bc-08e6afc222e5",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Sunny Wu <w.sunny0618@gmail.com>"
+    }
+  }
+}
