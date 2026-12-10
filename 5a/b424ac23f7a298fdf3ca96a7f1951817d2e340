@@ -1,0 +1,39 @@
+src/App.jsx
+  s_64d1b72beeb2fa::t_095e1a6095ce26 57,89,159,208,211
+src/components/overlays/TextOroModal.jsx
+  s_64d1b72beeb2fa::t_095e1a6095ce26 11,16,21,31
+src/lib/seo.js
+  s_64d1b72beeb2fa::t_095e1a6095ce26 409
+vite.config.js
+  s_64d1b72beeb2fa::t_095e1a6095ce26 20
+e2e/creator-referrals.spec.js
+  s_64d1b72beeb2fa::t_095e1a6095ce26 1,3,5-11,13-22
+src/components/home/HomeChrome.jsx
+  s_64d1b72beeb2fa::t_095e1a6095ce26 12,14,18,28,52,57,63
+src/lib/textOro.js
+  s_64d1b72beeb2fa::t_095e1a6095ce26 5,7
+src/components/layout/LandingFooter.jsx
+  s_64d1b72beeb2fa::t_095e1a6095ce26 5,24
+scripts/generate-seo.mjs
+  s_64d1b72beeb2fa::t_095e1a6095ce26 345
+vercel.json
+  s_64d1b72beeb2fa::t_095e1a6095ce26 112-113
+src/components/home/Home.jsx
+  s_64d1b72beeb2fa::t_095e1a6095ce26 42,109,120
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "5ab424ac23f7a298fdf3ca96a7f1951817d2e340",
+  "prompts": {},
+  "sessions": {
+    "s_64d1b72beeb2fa": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a25421-7a2e-78b0-bebb-b05999c06486",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Sunny Wu <w.sunny0618@gmail.com>"
+    }
+  }
+}
