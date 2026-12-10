@@ -9,12 +9,14 @@ const sample = number => ({ name: 'photo-' + number + '.png', mimeType: 'image/p
 test.use({ viewport: { width: 390, height: 844 } })
 
 test('a visit without a private link shows the closet intro and text shortcut', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 1000 })
   let closetRequests = 0
   await page.route('**/api/closet', route => {
     closetRequests += 1
     return route.abort()
   })
   await page.goto('/closet/index.html')
+  await expect(page.locator('html')).toHaveCSS('background-color', 'rgb(255, 249, 237)')
   await expect(page.getByRole('heading', { name: 'Add clothes to your Oro closet' })).toBeVisible()
   await expect(page.getByRole('link', { name: 'Text Oro', exact: true })).toHaveAttribute('href', /^sms:\+14155137211[?&]body=Can%20you%20send/)
   await expect(page.getByRole('img', { name: 'QR code to open a text to Oro' })).toBeVisible()
@@ -26,6 +28,7 @@ test('an unavailable private link shows how to request a fresh one', async ({ pa
   await page.route('**/api/closet', route => route.fulfill({ status: 401, json: {} }))
   await page.goto('/closet/index.html#t=' + token)
   await expect(page.getByRole('heading', { name: 'This closet link is unavailable' })).toBeVisible()
+  await expect(page.locator('html')).toHaveCSS('background-color', 'rgb(255, 249, 237)')
   await expect(page.getByRole('link', { name: 'Get a new link' })).toBeVisible()
   await expect(page.getByRole('searchbox')).toHaveCount(0)
 })
@@ -56,6 +59,7 @@ for (const tracked of [true, false]) {
     })
     await page.goto('/closet/index.html#t=' + token)
     await page.getByRole('button', { name: 'Add pieces' }).click()
+    await expect(page.locator('html')).toHaveCSS('background-color', 'rgb(255, 255, 255)')
     const upload = page.getByRole('dialog', { name: 'Add pieces' })
     await expect(upload.getByRole('button', { name: 'Choose photos' })).toBeVisible()
     await upload.locator('input[type=file]').setInputFiles(Array.from({ length: 6 }, (_, index) => sample(index)))

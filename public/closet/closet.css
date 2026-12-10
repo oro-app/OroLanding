@@ -87,7 +87,7 @@ dialog button svg { display: block; flex-shrink: 0; }
 .review-pair button { color: #B42318; }
 @media (min-width: 700px) { .review-pairs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
-body:has(.closet-intro:not([hidden])) { background: var(--oro-cream); }
+:root:has(.closet-intro:not([hidden])) { background: var(--oro-cream); }
 .closet-intro {
   max-width: 590px;
   padding: clamp(42px, 13vh, 116px) 24px 36px;
