@@ -1,6 +1,13 @@
 import { initClosetUpload } from './upload.js'
 
-const token = new URLSearchParams(location.hash.slice(1)).get('t') || ''
+const link = new URLSearchParams(location.hash.slice(1))
+const token = link.get('t') || ''
+const intro = document.querySelector('#closet-intro')
+const closet = document.querySelector('#closet-content')
+const textLink = document.querySelector('#closet-text-link')
+if (/iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent)) {
+  textLink.href = textLink.getAttribute('href').replace('?body=', '&body=')
+}
 const grid = document.querySelector('#grid')
 const status = document.querySelector('#status')
 const search = document.querySelector('#search')
@@ -24,7 +31,6 @@ function expire() {
   document.querySelector('#reviews').replaceChildren()
   document.querySelector('#duplicate-reviews').hidden = true
   grid.replaceChildren()
-  status.textContent = 'This link is unavailable or expired. Text oro for a new closet link.'
   dialog.close()
   selectedItem = null
   document.querySelector('#item-photo').replaceChildren()
@@ -34,6 +40,13 @@ function expire() {
   search.disabled = true
   uploadFlow.expire()
   document.querySelector('#categories').replaceChildren()
+  closet.hidden = true
+  intro.hidden = false
+  const heading = document.querySelector('#closet-intro-heading')
+  heading.textContent = 'This closet link is unavailable'
+  document.querySelector('#closet-intro-copy').textContent = 'Text Oro for a fresh link to open your closet or add photos.'
+  textLink.textContent = 'Get a new link'
+  heading.focus()
 }
 
 function render() {
@@ -366,11 +379,19 @@ async function mutate(method, body) {
 }
 
 const uploadFlow = initClosetUpload({ token, onExpire: expire, onComplete: load })
-search.addEventListener('input', render)
-document.addEventListener('visibilitychange', () => {
-  if (!document.hidden) load()
+if (/^[A-Za-z0-9_-]{43}$/.test(token)) {
+  intro.hidden = true
+  closet.hidden = false
+  search.addEventListener('input', render)
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) load()
+  })
+  window.addEventListener('pageshow', load)
+  setInterval(() => { if (!document.hidden) load() }, 15000)
+  load()
+} else if (link.has('t')) {
+  expire()
+}
+window.addEventListener('hashchange', () => {
+  if (new URLSearchParams(location.hash.slice(1)).get('t') !== link.get('t')) location.reload()
 })
-window.addEventListener('pageshow', load)
-setInterval(() => { if (!document.hidden) load() }, 15000)
-if (/^[A-Za-z0-9_-]{43}$/.test(token)) load()
-else expire()

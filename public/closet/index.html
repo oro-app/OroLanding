@@ -12,7 +12,17 @@
   <script type="module" src="/closet/closet.js"></script>
 </head>
 <body>
-  <main>
+  <main id="closet-intro" class="closet-intro">
+    <img class="upload-logo" src="/favicon.webp" width="36" height="36" alt="Oro">
+    <h1 id="closet-intro-heading" tabindex="-1">Add clothes to your Oro closet</h1>
+    <p id="closet-intro-copy">Text Oro for a private upload link. Pick photos from your camera roll, and Oro will turn them into individual pieces in your digital closet.</p>
+    <a id="closet-text-link" href="sms:+14155137211?body=Can%20you%20send%20me%20a%20link%20to%20upload%20photos%20to%20my%20closet%3F">Text Oro</a>
+    <figure class="closet-qr">
+      <img src="/closet/text-oro-qr.svg" width="116" height="116" alt="QR code to open a text to Oro">
+      <figcaption>Scan to text Oro</figcaption>
+    </figure>
+  </main>
+  <main id="closet-content" hidden>
     <header class="page-header">
       <h1 tabindex="-1">Closet</h1>
       <p id="status" role="status">Opening your closet…</p>

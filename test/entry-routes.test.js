@@ -1,7 +1,8 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
-import { getOroTextLink, ORO_FIRST_MESSAGE } from '../src/lib/textOro.js'
+import QRCode from 'qrcode'
+import { getOroTextLink, ORO_FIRST_MESSAGE, ORO_TEXT_NUMBER } from '../src/lib/textOro.js'
 
 const config = JSON.parse(await readFile(new URL('../vercel.json', import.meta.url), 'utf8'))
 
@@ -20,4 +21,15 @@ test('phone links contain the same greeting without invitation metadata', () => 
     const link = getOroTextLink(agent, 'https://askoro.now/invite?ref=retired')
     assert.equal(link, `sms:+14155137211${separator}body=${encodeURIComponent(ORO_FIRST_MESSAGE)}`)
   }
+})
+
+test('the public closet uses the Oro number and the QR opens the same draft', async () => {
+  const html = await readFile(new URL('../public/closet/index.html', import.meta.url), 'utf8')
+  const link = html.match(/id="closet-text-link" href="([^"]+)"/)?.[1]
+  assert.equal(decodeURIComponent(link), 'sms:' + ORO_TEXT_NUMBER + '?body=Can you send me a link to upload photos to my closet?')
+  const qr = await readFile(new URL('../public/closet/text-oro-qr.svg', import.meta.url), 'utf8')
+  assert.equal(qr, await QRCode.toString(link, {
+    type: 'svg', errorCorrectionLevel: 'M', margin: 4,
+    color: { dark: '#0B0B0B', light: '#FFFDF8' },
+  }))
 })

@@ -8,6 +8,28 @@ const sample = number => ({ name: 'photo-' + number + '.png', mimeType: 'image/p
 
 test.use({ viewport: { width: 390, height: 844 } })
 
+test('a visit without a private link shows the closet intro and text shortcut', async ({ page }) => {
+  let closetRequests = 0
+  await page.route('**/api/closet', route => {
+    closetRequests += 1
+    return route.abort()
+  })
+  await page.goto('/closet/index.html')
+  await expect(page.getByRole('heading', { name: 'Add clothes to your Oro closet' })).toBeVisible()
+  await expect(page.getByRole('link', { name: 'Text Oro', exact: true })).toHaveAttribute('href', /^sms:\+14155137211[?&]body=Can%20you%20send/)
+  await expect(page.getByRole('img', { name: 'QR code to open a text to Oro' })).toBeVisible()
+  await expect(page.getByRole('searchbox')).toHaveCount(0)
+  expect(closetRequests).toBe(0)
+})
+
+test('an unavailable private link shows how to request a fresh one', async ({ page }) => {
+  await page.route('**/api/closet', route => route.fulfill({ status: 401, json: {} }))
+  await page.goto('/closet/index.html#t=' + token)
+  await expect(page.getByRole('heading', { name: 'This closet link is unavailable' })).toBeVisible()
+  await expect(page.getByRole('link', { name: 'Get a new link' })).toBeVisible()
+  await expect(page.getByRole('searchbox')).toHaveCount(0)
+})
+
 for (const tracked of [true, false]) {
   test(tracked ? 'mobile closet upload reveals saved batch pieces' : 'mobile closet upload accepts an older Central receipt', async ({ page }) => {
     const submissions = []
