@@ -1,0 +1,21 @@
+public/closet/index.html
+  s_f7092fe2ac10a3::t_50ac605415364f 17-18
+e2e/closet-upload.spec.js
+  s_f7092fe2ac10a3::t_50ac605415364f 20-21
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "adedf2f461daf172bed575d1d9aa3b9353431ccb",
+  "prompts": {},
+  "sessions": {
+    "s_f7092fe2ac10a3": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a25ba1-0877-79b2-a2bc-08e6afc222e5",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Sunny Wu <w.sunny0618@gmail.com>"
+    }
+  }
+}
