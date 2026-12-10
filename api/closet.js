@@ -2,6 +2,7 @@
 // rejects request bodies over 4.5 MB. The backend takes multipart.
 const MAX_PHOTOS = 10
 const BASE64 = /^[A-Za-z0-9+/]+={0,2}$/
+const UUID = /^[\da-f]{8}-[\da-f]{4}-[\da-f]{4}-[\da-f]{4}-[\da-f]{12}$/i
 
 function uploadForm(data) {
   if (typeof data === 'string') {
@@ -36,11 +37,17 @@ export default async function handler(req, res) {
     body = uploadForm(req.body)
     if (!body) return res.status(400).json({ error: `Add 1 to ${MAX_PHOTOS} photos` })
     path += '/uploads'
+  } else if (req.method === 'GET' && req.query?.upload_id !== undefined) {
+    const id = req.query.upload_id
+    if (typeof id !== 'string' || !UUID.test(id) || Object.keys(req.query).length !== 1) {
+      return res.status(400).json({ error: 'Invalid upload' })
+    }
+    path += `/uploads/${id}`
   } else if (req.method !== 'GET') {
     const review = req.query?.review_id !== undefined
     if (review && (req.method !== 'DELETE' || req.query?.item_id !== undefined)) return res.status(400).json({ error: 'Invalid review' })
     const id = review ? req.query.review_id : req.query?.item_id
-    if (typeof id !== 'string' || !/^[\da-f]{8}-[\da-f]{4}-[\da-f]{4}-[\da-f]{4}-[\da-f]{12}$/i.test(id)) {
+    if (typeof id !== 'string' || !UUID.test(id)) {
       return res.status(400).json({ error: 'Invalid item' })
     }
     path += `/${review ? 'reviews' : 'items'}/${id}`

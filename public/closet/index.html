@@ -8,6 +8,7 @@
   <title>Your closet · oro</title>
   <link rel="stylesheet" href="/closet/tokens.css">
   <link rel="stylesheet" href="/closet/closet.css">
+  <link rel="stylesheet" href="/closet/upload.css">
   <script type="module" src="/closet/closet.js"></script>
 </head>
 <body>
@@ -23,13 +24,45 @@
     </section>
     <div class="toolbar">
       <div class="search-field"><input id="search" type="search" aria-label="Search your clothes" placeholder="Search your clothes" maxlength="200"></div>
-      <button id="add-photos" type="button">Add pieces</button>
-      <input id="photo-input" type="file" accept="image/*" multiple hidden>
+      <button id="add-photos" type="button" disabled>Add pieces</button>
     </div>
-    <p id="upload-status" role="status"></p>
     <div class="categories" id="categories" role="group" aria-label="Clothing categories"></div>
     <div id="grid" class="grid"></div>
   </main>
+  <dialog id="upload-dialog" aria-labelledby="upload-heading">
+    <button id="close-upload" class="icon-button" type="button" aria-label="Close upload">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg>
+    </button>
+    <img class="upload-logo" src="/favicon.webp" width="32" height="32" alt="Oro">
+    <h2 id="upload-heading" tabindex="-1">Add pieces</h2>
+    <form id="upload-form">
+      <input id="photo-input" type="file" accept="image/*,.heic,.heif" multiple hidden>
+      <ul id="upload-selection" class="upload-grid" aria-label="Selected photos" hidden></ul>
+      <section id="upload-progress" class="upload-progress" aria-label="Upload progress" hidden>
+        <div class="upload-art" aria-hidden="true"><div id="upload-stack" class="upload-stack"></div></div>
+        <ol id="upload-steps" class="upload-steps">
+          <li>Upload photos</li><li>Find garments</li><li>Isolate pieces</li><li>Add to closet</li>
+        </ol>
+      </section>
+      <p id="upload-feedback" role="status" hidden></p>
+      <p id="upload-error" role="alert" hidden></p>
+      <ul id="upload-results" class="upload-grid" aria-label="Digitized garments" hidden></ul>
+      <div id="upload-actions" class="upload-actions">
+        <button id="choose-photos" type="button">
+          <span class="upload-icon" aria-hidden="true">
+            <svg id="choose-plus" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+            <svg id="choose-another" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" hidden><path d="M3 12a9 9 0 1 0 2.7-6.4L3 8.3m0-5.3v5.3h5.3"/></svg>
+          </span>
+          <span id="choose-label">Choose photos</span>
+        </button>
+        <button id="upload-submit" class="upload-primary" type="submit" hidden>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4m-4 4 4-4 4 4M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>
+          Submit
+        </button>
+        <button id="upload-check" type="button" hidden>Check again</button>
+      </div>
+    </form>
+  </dialog>
   <dialog id="item-dialog" aria-labelledby="item-heading">
     <button id="close-item" class="icon-button" type="button" aria-label="Close item" autofocus>
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><path d="m6 6 12 12M6 18 18 6"/></svg>

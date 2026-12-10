@@ -1,3 +1,5 @@
+import { initClosetUpload } from './upload.js'
+
 const token = new URLSearchParams(location.hash.slice(1)).get('t') || ''
 const grid = document.querySelector('#grid')
 const status = document.querySelector('#status')
@@ -30,8 +32,7 @@ function expire() {
   document.querySelector('#item-heading').textContent = ''
   document.querySelector('#item-title').value = ''
   search.disabled = true
-  document.querySelector('#add-photos').disabled = true
-  document.querySelector('#upload-status').textContent = ''
+  uploadFlow.expire()
   document.querySelector('#categories').replaceChildren()
 }
 
@@ -179,6 +180,7 @@ async function load() {
     duplicateReviews = data.duplicate_reviews || []
     clearTimeout(expiryTimer)
     expiryTimer = setTimeout(expire, Math.max(0, expiresAt - Date.now()))
+    uploadFlow.enable()
     categories()
     render()
   } catch {
@@ -363,102 +365,7 @@ async function mutate(method, body) {
   }
 }
 
-const MAX_PHOTOS = 10
-// Raw bytes for the whole upload. Base64 adds a third, and Vercel rejects
-// request bodies over 4.5 MB.
-const UPLOAD_BUDGET = 3_000_000
-const addPhotos = document.querySelector('#add-photos')
-const photoInput = document.querySelector('#photo-input')
-const uploadStatus = document.querySelector('#upload-status')
-let uploading = false
-
-// Draw the photo smaller and re-encode it until it fits the budget. A file the
-// browser can't decode, such as HEIC in Chrome, is sent as is when it fits,
-// because the backend reads HEIC.
-async function shrink(file, budget) {
-  let bitmap
-  try {
-    bitmap = await createImageBitmap(file)
-  } catch {
-    return file.size <= budget ? file : null
-  }
-  try {
-    for (const edge of [2048, 1600, 1280, 1024, 800]) {
-      const scale = Math.min(1, edge / Math.max(bitmap.width, bitmap.height))
-      const canvas = document.createElement('canvas')
-      canvas.width = Math.round(bitmap.width * scale)
-      canvas.height = Math.round(bitmap.height * scale)
-      const context = canvas.getContext('2d')
-      // JPEG has no transparency, so a transparent PNG would otherwise turn black.
-      context.fillStyle = '#FFFFFF'
-      context.fillRect(0, 0, canvas.width, canvas.height)
-      context.drawImage(bitmap, 0, 0, canvas.width, canvas.height)
-      const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/jpeg', 0.82))
-      if (blob && blob.size <= budget) return blob
-    }
-    return null
-  } finally {
-    bitmap.close()
-  }
-}
-
-function base64(blob) {
-  return new Promise((resolve, reject) => {
-    const reader = new FileReader()
-    reader.onload = () => resolve(String(reader.result).split(',', 2)[1])
-    reader.onerror = () => reject(reader.error)
-    reader.readAsDataURL(blob)
-  })
-}
-
-async function upload(files) {
-  if (expired || uploading || !files.length) return
-  if (!expiresAt) {
-    uploadStatus.textContent = 'Your closet is still opening. Try again in a moment.'
-    return
-  }
-  if (Date.now() >= expiresAt) return expire()
-  if (files.length > MAX_PHOTOS) {
-    uploadStatus.textContent = `Choose up to ${MAX_PHOTOS} photos at a time.`
-    return
-  }
-  uploading = true
-  addPhotos.disabled = true
-  uploadStatus.textContent = files.length === 1 ? 'Preparing your photo...' : `Preparing ${files.length} photos...`
-  try {
-    const budget = Math.floor(UPLOAD_BUDGET / files.length)
-    const photos = await Promise.all(files.map(file => shrink(file, budget)))
-    if (photos.includes(null)) {
-      uploadStatus.textContent = 'One of those files isn\'t a photo we can read. Try a JPEG or PNG.'
-      return
-    }
-    uploadStatus.textContent = 'Sending your photos to oro...'
-    const response = await fetch('/api/closet', {
-      method: 'POST',
-      headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ photos: await Promise.all(photos.map(base64)) }),
-      credentials: 'omit', redirect: 'error', cache: 'no-store', signal: AbortSignal.timeout(30000),
-    })
-    if (expired) return
-    if ([401, 403].includes(response.status)) return expire()
-    uploadStatus.textContent = ({
-      202: 'Adding your pieces. oro will text you when they\'re in your closet.',
-      400: 'One of those files isn\'t a photo we can read. Try a JPEG or PNG.',
-      409: 'oro is still adding your last photos. Try again in a minute.',
-      413: 'Those photos are too large. Try fewer at a time.',
-      429: 'Please wait a couple of minutes before adding more photos.',
-    })[response.status] || 'Could not add your photos. Please try again.'
-  } catch {
-    if (!expired) uploadStatus.textContent = 'Could not add your photos. Please try again.'
-  } finally {
-    uploading = false
-    photoInput.value = ''
-    if (!expired) addPhotos.disabled = false
-  }
-}
-
-addPhotos.addEventListener('click', () => photoInput.click())
-photoInput.addEventListener('change', () => upload([...photoInput.files]))
+const uploadFlow = initClosetUpload({ token, onExpire: expire, onComplete: load })
 search.addEventListener('input', render)
 document.addEventListener('visibilitychange', () => {
   if (!document.hidden) load()
