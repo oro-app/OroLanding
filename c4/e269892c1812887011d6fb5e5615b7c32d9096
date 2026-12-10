@@ -1,0 +1,36 @@
+vercel.json
+  s_f7092fe2ac10a3::t_eadd9316d3a322 20
+api/closet.js
+  s_f7092fe2ac10a3::t_eadd9316d3a322 5,40-45,50
+public/closet/closet.js
+  s_f7092fe2ac10a3::t_073750d8e2c2a0 1-2,35,183,368
+test/closet.test.js
+  s_f7092fe2ac10a3::t_dd179f9f781260 42-63
+e2e/closet-upload.spec.js
+  s_f7092fe2ac10a3::t_dd179f9f781260 1-58
+public/closet/index.html
+  s_f7092fe2ac10a3::t_1d7a1b785763a2 36
+  s_f7092fe2ac10a3::t_eadd9316d3a322 11,27,32-35,37-65
+public/closet/upload.css
+  s_f7092fe2ac10a3::t_95ebf7514bae72 48
+  s_f7092fe2ac10a3::t_95c58fbc0a6c82 1-47,49-184
+public/closet/upload.js
+  s_f7092fe2ac10a3::t_c586341256e80d 1-140,143-336
+  s_f7092fe2ac10a3::t_95ebf7514bae72 141-142
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "c4e269892c1812887011d6fb5e5615b7c32d9096",
+  "prompts": {},
+  "sessions": {
+    "s_f7092fe2ac10a3": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a25ba1-0877-79b2-a2bc-08e6afc222e5",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Sunny Wu <w.sunny0618@gmail.com>"
+    }
+  }
+}
