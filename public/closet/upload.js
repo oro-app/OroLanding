@@ -1,4 +1,4 @@
-const MAX_PHOTOS = 5
+const MAX_PHOTOS = 10
 // Base64 adds a third to the payload, and Vercel limits the whole request to 4.5 MB.
 const UPLOAD_BUDGET = 3_000_000
 // The page does not poll for progress, which would load Central. Oro texts the
@@ -65,7 +65,7 @@ function imageWithFallback(src, alt, fallbackText) {
   return [image, fallback]
 }
 
-export function initClosetUpload({ token, onExpire }) {
+export function initClosetUpload({ token, uploadOnly, onExpire }) {
   const find = id => document.getElementById(id)
   const trigger = find('add-photos')
   const dialog = find('upload-dialog')
@@ -73,6 +73,7 @@ export function initClosetUpload({ token, onExpire }) {
   const close = find('close-upload')
   const form = find('upload-form')
   const input = find('photo-input')
+  const count = find('upload-count')
   const selection = find('upload-selection')
   const feedback = find('upload-feedback')
   const error = find('upload-error')
@@ -84,6 +85,7 @@ export function initClosetUpload({ token, onExpire }) {
   const selected = []
   let phase = 'selection'
   let expired = false
+  close.hidden = uploadOnly
 
   function message(element, text = '') {
     if (element.textContent !== text) element.textContent = text
@@ -122,10 +124,12 @@ export function initClosetUpload({ token, onExpire }) {
     form.toggleAttribute('data-empty', selecting && selected.length === 0)
     selection.hidden = !selecting || selected.length === 0
     selection.replaceChildren(...(selecting ? selected.map(selectedTile) : []))
+    message(count, selecting && selected.length ? selected.length + ' of ' + MAX_PHOTOS + ' selected' : '')
     progress.hidden = !working
     actions.hidden = working
     close.disabled = phase === 'sending'
     submit.hidden = !selecting || !selected.length
+    choose.disabled = selecting && selected.length === MAX_PHOTOS
     choose.classList.toggle('upload-primary', !selecting)
     find('choose-plus').toggleAttribute('hidden', !selecting)
     find('choose-another').toggleAttribute('hidden', selecting)
@@ -180,12 +184,17 @@ export function initClosetUpload({ token, onExpire }) {
     render()
     try {
       const budget = Math.floor(UPLOAD_BUDGET / selected.length)
-      const photos = await Promise.all(selected.map(({ file }) => shrink(file, budget)))
-      if (expired) return
-      if (photos.includes(null)) return uploadFailed('A photo exceeds the upload limit. Try fewer photos or a smaller JPG copy.')
+      const encoded = []
+      for (const { file } of selected) {
+        const photo = await shrink(file, budget)
+        if (expired) return
+        if (!photo) {
+          return uploadFailed(file.name + ' is too large. Try fewer photos or a smaller JPG copy.')
+        }
+        encoded.push(await base64(photo))
+        if (expired) return
+      }
       message(feedback, 'Uploading your photos…')
-      const encoded = await Promise.all(photos.map(base64))
-      if (expired) return
       const response = await request('/api/closet', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -201,14 +210,18 @@ export function initClosetUpload({ token, onExpire }) {
     }
   }
 
-  trigger.addEventListener('click', () => {
-    if (expired || trigger.disabled) return
+  function open() {
+    if (expired || dialog.open) return
     dialog.showModal()
     heading.focus()
+  }
+
+  trigger.addEventListener('click', () => {
+    if (!trigger.disabled) open()
   })
   close.addEventListener('click', () => dialog.close())
   dialog.addEventListener('cancel', event => {
-    if (phase === 'sending') event.preventDefault()
+    if (uploadOnly || phase === 'sending') event.preventDefault()
   })
   choose.addEventListener('click', () => input.click())
   input.addEventListener('change', () => {
@@ -222,7 +235,7 @@ export function initClosetUpload({ token, onExpire }) {
     const available = MAX_PHOTOS - selected.length
     selected.push(...files.slice(0, available).map(file => ({ file, url: URL.createObjectURL(file) })))
     message(feedback)
-    message(error, files.length > available ? 'You can submit up to 5 photos at a time.' : '')
+    message(error, files.length > available ? 'You can submit up to ' + MAX_PHOTOS + ' photos at a time.' : '')
     render()
     if (!submit.hidden) submit.focus()
   })
@@ -230,6 +243,7 @@ export function initClosetUpload({ token, onExpire }) {
   render()
 
   return {
+    open,
     enable() { if (!expired) trigger.disabled = false },
     expire() {
       expired = true

@@ -2,6 +2,7 @@ import { initClosetUpload } from './upload.js'
 
 const link = new URLSearchParams(location.hash.slice(1))
 const token = link.get('t') || ''
+const uploadOnly = link.get('upload') === '1'
 const intro = document.querySelector('#closet-intro')
 const closet = document.querySelector('#closet-content')
 const textLink = document.querySelector('#closet-text-link')
@@ -403,20 +404,25 @@ async function mutate(method, body) {
   }
 }
 
-const uploadFlow = initClosetUpload({ token, onExpire: expire })
+const uploadFlow = initClosetUpload({ token, uploadOnly, onExpire: expire })
 if (/^[A-Za-z0-9_-]{43}$/.test(token)) {
   intro.hidden = true
-  closet.hidden = false
-  search.addEventListener('input', render)
-  document.addEventListener('visibilitychange', () => {
-    if (!document.hidden) refresh()
-  })
-  window.addEventListener('pageshow', refresh)
-  reload.addEventListener('click', refresh)
-  load()
+  if (uploadOnly) {
+    uploadFlow.open()
+  } else {
+    closet.hidden = false
+    search.addEventListener('input', render)
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) refresh()
+    })
+    window.addEventListener('pageshow', refresh)
+    reload.addEventListener('click', refresh)
+    load()
+  }
 } else if (link.has('t')) {
   expire()
 }
 window.addEventListener('hashchange', () => {
-  if (new URLSearchParams(location.hash.slice(1)).get('t') !== link.get('t')) location.reload()
+  const next = new URLSearchParams(location.hash.slice(1))
+  if (next.get('t') !== link.get('t') || next.get('upload') !== link.get('upload')) location.reload()
 })

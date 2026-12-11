@@ -33,12 +33,13 @@ test('an unavailable private link shows how to request a fresh one', async ({ pa
   await expect(page.getByRole('searchbox')).toHaveCount(0)
 })
 
-test('mobile closet upload says the results arrive in Messages without polling', async ({ page }) => {
+test('the mobile upload link opens directly to the picker and hands off to Messages', async ({ page }) => {
   const submissions = []
   let reads = 0
   await page.route(/\/api\/closet(?:\?.*)?$/, async route => {
     const request = route.request()
     if (request.method() === 'POST') {
+      expect(request.headers().authorization).toBe('Bearer ' + token)
       submissions.push(request.postDataJSON().photos.length)
       return route.fulfill({ status: 202, json: { status: 'queued', upload_id: batchId } })
     }
@@ -46,25 +47,42 @@ test('mobile closet upload says the results arrive in Messages without polling',
     reads += 1
     return route.fulfill({ json: { items: [], expires_at: Math.floor(Date.now() / 1000) + 3600 } })
   })
-  await page.goto('/closet/index.html#t=' + token)
-  await page.getByRole('button', { name: 'Add pieces' }).click()
-  await expect(page.locator('html')).toHaveCSS('background-color', 'rgb(255, 255, 255)')
+  await page.goto('/closet/index.html#t=' + token + '&upload=1')
+  await expect(page.getByRole('searchbox')).toHaveCount(0)
   const upload = page.getByRole('dialog', { name: 'Add pieces' })
-  await expect(upload.getByRole('button', { name: 'Choose photos' })).toBeVisible()
-  await upload.locator('input[type=file]').setInputFiles(Array.from({ length: 6 }, (_, index) => sample(index)))
-  await expect(upload.getByRole('listitem')).toHaveCount(5)
-  await expect(upload.getByRole('alert')).toHaveText('You can submit up to 5 photos at a time.')
-  await upload.getByRole('button', { name: 'Remove photo 1' }).click()
+  const [picker] = await Promise.all([
+    page.waitForEvent('filechooser'),
+    upload.getByRole('button', { name: 'Choose photos' }).click(),
+  ])
+  expect(picker.isMultiple()).toBe(true)
+  await picker.setFiles(Array.from({ length: 11 }, (_, index) => sample(index)))
+  await expect(upload.getByRole('listitem')).toHaveCount(10)
+  await expect(upload.getByRole('alert')).toHaveText('You can submit up to 10 photos at a time.')
+  await upload.getByRole('button', { name: 'Remove photo 1', exact: true }).click()
+  await expect(upload.getByText('9 of 10 selected')).toBeVisible()
+  await upload.locator('input[type=file]').setInputFiles(sample(12))
+  await expect(upload.getByText('10 of 10 selected')).toBeVisible()
   expect(submissions).toEqual([])
-  const readsBeforeSubmit = reads
   await upload.getByRole('button', { name: 'Submit', exact: true }).click()
   await expect(page.getByRole('heading', { name: 'Photos received' })).toBeVisible()
   await expect(page.getByText('Oro is adding your pieces now. You’ll see the results in Messages.')).toBeVisible()
-  expect(submissions).toEqual([4])
-  expect(reads).toBe(readsBeforeSubmit)
-  await expect(page.getByRole('button', { name: 'Submit another' })).toBeVisible()
-  await page.getByRole('button', { name: 'Close upload' }).click()
-  await expect(page.getByRole('searchbox')).toBeVisible()
+  const [nextPicker] = await Promise.all([
+    page.waitForEvent('filechooser'),
+    page.getByRole('button', { name: 'Submit another' }).click(),
+  ])
+  await nextPicker.setFiles(sample(13))
+  await page.getByRole('button', { name: 'Submit', exact: true }).click()
+  await expect(page.getByRole('heading', { name: 'Photos received' })).toBeVisible()
+  expect(submissions).toEqual([10, 1])
+  expect(reads).toBe(0)
+})
+
+test('an expired upload link offers a fresh link from Oro', async ({ page }) => {
+  await page.route('**/api/closet', route => route.fulfill({ status: 401, json: {} }))
+  await page.goto('/closet/index.html#t=' + token + '&upload=1')
+  await page.locator('input[type=file]').setInputFiles(sample(1))
+  await page.getByRole('button', { name: 'Submit', exact: true }).click()
+  await expect(page.getByRole('link', { name: 'Get a new link' })).toBeVisible()
 })
 
 test('the closet reloads only on open, on return to the tab, or from Reload after its cooldown', async ({ page }) => {
@@ -77,6 +95,9 @@ test('the closet reloads only on open, on return to the tab, or from Reload afte
   await page.goto('/closet/index.html#t=' + token)
   const reload = page.getByRole('button', { name: 'Reload closet' })
   await expect(page.getByRole('searchbox')).toBeVisible()
+  await page.getByRole('button', { name: 'Add pieces' }).click()
+  await expect(page.getByRole('button', { name: 'Choose photos' })).toBeVisible()
+  await page.getByRole('button', { name: 'Close upload' }).click()
   await expect.poll(() => reads).toBe(1)
   await expect(reload).toBeDisabled()
 
