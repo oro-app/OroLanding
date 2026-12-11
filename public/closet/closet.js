@@ -11,6 +11,13 @@ if (/iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent)) {
 const grid = document.querySelector('#grid')
 const status = document.querySelector('#status')
 const search = document.querySelector('#search')
+const reload = document.querySelector('#reload')
+// The page only loads when opened, when the user comes back to it, or when they
+// press Reload, and never more than once per cooldown. Central enforces its own
+// read limit; this keeps honest pages well inside it.
+const RELOAD_COOLDOWN_MS = 10_000
+let lastLoadAt = 0
+let reloadTimer
 let category = ''
 const dialog = document.querySelector('#item-dialog')
 let selectedItem
@@ -38,6 +45,8 @@ function expire() {
   document.querySelector('#item-heading').textContent = ''
   document.querySelector('#item-title').value = ''
   search.disabled = true
+  clearTimeout(reloadTimer)
+  reload.disabled = true
   uploadFlow.expire()
   document.querySelector('#categories').replaceChildren()
   closet.hidden = true
@@ -173,10 +182,22 @@ function categories() {
   }
 }
 
+function startCooldown() {
+  lastLoadAt = Date.now()
+  reload.disabled = true
+  clearTimeout(reloadTimer)
+  reloadTimer = setTimeout(() => { if (!expired) reload.disabled = false }, RELOAD_COOLDOWN_MS)
+}
+
+function refresh() {
+  if (Date.now() - lastLoadAt >= RELOAD_COOLDOWN_MS) load()
+}
+
 async function load() {
   if (expired || loading || mutating || dialog.open) return
   if (expiresAt && Date.now() >= expiresAt) return expire()
   loading = true
+  startCooldown()
   const loadedRevision = revision
   try {
     const response = await fetch('/api/closet', {
@@ -184,6 +205,10 @@ async function load() {
       credentials: 'omit', redirect: 'error', signal: AbortSignal.timeout(20000),
     })
     if ([401, 403, 404].includes(response.status)) return expire()
+    if (response.status === 429) {
+      status.textContent = 'Please wait a moment, then press Reload.'
+      return
+    }
     if (!response.ok) throw new Error()
     const data = await response.json()
     if (expired || loadedRevision !== revision || dialog.open) return
@@ -197,7 +222,7 @@ async function load() {
     categories()
     render()
   } catch {
-    if (!expired) status.textContent = 'Could not load your closet. Retrying automatically.'
+    if (!expired) status.textContent = 'Could not load your closet. Press Reload to try again.'
   } finally {
     loading = false
   }
@@ -384,10 +409,10 @@ if (/^[A-Za-z0-9_-]{43}$/.test(token)) {
   closet.hidden = false
   search.addEventListener('input', render)
   document.addEventListener('visibilitychange', () => {
-    if (!document.hidden) load()
+    if (!document.hidden) refresh()
   })
-  window.addEventListener('pageshow', load)
-  setInterval(() => { if (!document.hidden) load() }, 15000)
+  window.addEventListener('pageshow', refresh)
+  reload.addEventListener('click', refresh)
   load()
 } else if (link.has('t')) {
   expire()

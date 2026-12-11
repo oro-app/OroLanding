@@ -66,3 +66,32 @@ test('mobile closet upload says the results arrive in Messages without polling',
   await page.getByRole('button', { name: 'Close upload' }).click()
   await expect(page.getByRole('searchbox')).toBeVisible()
 })
+
+test('the closet reloads only on open, on return to the tab, or from Reload after its cooldown', async ({ page }) => {
+  await page.clock.install()
+  let reads = 0
+  await page.route(/\/api\/closet(?:\?.*)?$/, route => {
+    reads += 1
+    return route.fulfill({ json: { items: [], expires_at: Math.floor(Date.now() / 1000) + 3600 } })
+  })
+  await page.goto('/closet/index.html#t=' + token)
+  const reload = page.getByRole('button', { name: 'Reload closet' })
+  await expect(page.getByRole('searchbox')).toBeVisible()
+  await expect.poll(() => reads).toBe(1)
+  await expect(reload).toBeDisabled()
+
+  // No timer refresh any more, and coming back inside the cooldown does nothing.
+  await page.clock.runFor(9_000)
+  await page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')))
+  expect(reads).toBe(1)
+  await expect(reload).toBeDisabled()
+
+  await page.clock.runFor(1_000)
+  await expect(reload).toBeEnabled()
+  await reload.click()
+  await expect.poll(() => reads).toBe(2)
+  await expect(reload).toBeDisabled()
+
+  await page.clock.runFor(60_000)
+  expect(reads).toBe(2)
+})
