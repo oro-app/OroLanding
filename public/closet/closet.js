@@ -378,7 +378,7 @@ async function mutate(method, body) {
   }
 }
 
-const uploadFlow = initClosetUpload({ token, onExpire: expire, onComplete: load })
+const uploadFlow = initClosetUpload({ token, onExpire: expire })
 if (/^[A-Za-z0-9_-]{43}$/.test(token)) {
   intro.hidden = true
   closet.hidden = false

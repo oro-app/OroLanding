@@ -39,25 +39,15 @@ test('backend outage returns generic error without credential', async t => {
   assert.equal(JSON.stringify(res.body).includes('secret'), false)
 })
 
-test('forwards a valid upload batch ID using only the closet bearer token', async t => {
-  const upload_id = '12345678-1234-1234-1234-123456789abc'
-  const authorization = 'Bearer ' + 'a'.repeat(43)
-  const fetch = t.mock.method(globalThis, 'fetch', async (url, options) => {
-    assert.equal(url.pathname, '/closet-link/uploads/' + upload_id)
+test('an upload_id query reads the closet instead of an upload status', async t => {
+  const fetch = t.mock.method(globalThis, 'fetch', async url => {
+    assert.equal(url.pathname, '/closet-link')
     assert.equal(url.search, '')
-    assert.deepEqual(options.headers, { Authorization: authorization })
-    return { ok: true, status: 200, headers: new Headers(), json: async () => ({ status: 'saving' }) }
+    return { ok: true, status: 200, headers: new Headers(), json: async () => ({ items: [] }) }
   })
-  const req = { method: 'GET', headers: { authorization }, query: { upload_id } }
   const res = response()
-  await handler(req, res)
-  assert.deepEqual(res.body, { status: 'saving' })
-  assert.equal(res.headers['Cache-Control'], 'no-store')
-  for (const query of [{ upload_id: '../items' }, { upload_id: [upload_id] }, { upload_id, item_id: upload_id }]) {
-    const invalid = response()
-    await handler({ ...req, query }, invalid)
-    assert.equal(invalid.code, 400)
-  }
+  await handler({ method: 'GET', headers: { authorization: `Bearer ${'a'.repeat(43)}` }, query: { upload_id: '12345678-1234-1234-1234-123456789abc' } }, res)
+  assert.deepEqual(res.body, { items: [] })
   assert.equal(fetch.mock.callCount(), 1)
 })
 

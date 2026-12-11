@@ -37,12 +37,6 @@ export default async function handler(req, res) {
     body = uploadForm(req.body)
     if (!body) return res.status(400).json({ error: `Add 1 to ${MAX_PHOTOS} photos` })
     path += '/uploads'
-  } else if (req.method === 'GET' && req.query?.upload_id !== undefined) {
-    const id = req.query.upload_id
-    if (typeof id !== 'string' || !UUID.test(id) || Object.keys(req.query).length !== 1) {
-      return res.status(400).json({ error: 'Invalid upload' })
-    }
-    path += `/uploads/${id}`
   } else if (req.method !== 'GET') {
     const review = req.query?.review_id !== undefined
     if (review && (req.method !== 'DELETE' || req.query?.item_id !== undefined)) return res.status(400).json({ error: 'Invalid review' })
