@@ -1,14 +1,9 @@
 const MAX_PHOTOS = 5
 // Base64 adds a third to the payload, and Vercel limits the whole request to 4.5 MB.
 const UPLOAD_BUDGET = 3_000_000
-const UUID = /^[\da-f]{8}-[\da-f]{4}-[\da-f]{4}-[\da-f]{4}-[\da-f]{12}$/i
-const textReceipt = 'Oro will text you when your pieces are ready.'
-const stages = new Map([
-  ['queued', [1, 'Oro is getting started…']],
-  ['detecting', [1, 'Finding the garments in your photos…']],
-  ['isolating', [2, 'Separating each piece from the background…']],
-  ['saving', [3, 'Adding the pieces to your closet…']],
-])
+// The page does not poll for progress, which would load Central. Oro texts the
+// results, and the closet list picks up new pieces on its next refresh.
+const textReceipt = 'Oro is adding your pieces now. You’ll see the results in Messages.'
 const uploadErrors = {
   400: 'One of these photos couldn’t be read. Try a JPG or PNG copy.',
   409: 'Oro is still adding your last photos. Try again in a moment.',
@@ -70,7 +65,7 @@ function imageWithFallback(src, alt, fallbackText) {
   return [image, fallback]
 }
 
-export function initClosetUpload({ token, onExpire, onComplete }) {
+export function initClosetUpload({ token, onExpire }) {
   const find = id => document.getElementById(id)
   const trigger = find('add-photos')
   const dialog = find('upload-dialog')
@@ -83,15 +78,11 @@ export function initClosetUpload({ token, onExpire, onComplete }) {
   const error = find('upload-error')
   const progress = find('upload-progress')
   const stack = find('upload-stack')
-  const steps = [...find('upload-steps').children]
-  const results = find('upload-results')
   const actions = find('upload-actions')
   const choose = find('choose-photos')
   const submit = find('upload-submit')
-  const check = find('upload-check')
   const selected = []
   let phase = 'selection'
-  let uploadId = null
   let expired = false
 
   function message(element, text = '') {
@@ -127,16 +118,14 @@ export function initClosetUpload({ token, onExpire, onComplete }) {
 
   function render() {
     const selecting = phase === 'selection'
-    const working = phase === 'sending' || phase === 'tracking'
+    const working = phase === 'sending'
     form.toggleAttribute('data-empty', selecting && selected.length === 0)
     selection.hidden = !selecting || selected.length === 0
     selection.replaceChildren(...(selecting ? selected.map(selectedTile) : []))
     progress.hidden = !working
     actions.hidden = working
-    results.hidden = phase !== 'complete' || !results.childElementCount
     close.disabled = phase === 'sending'
     submit.hidden = !selecting || !selected.length
-    check.hidden = phase !== 'received' || !uploadId
     choose.classList.toggle('upload-primary', !selecting)
     find('choose-plus').toggleAttribute('hidden', !selecting)
     find('choose-another').toggleAttribute('hidden', selecting)
@@ -144,15 +133,6 @@ export function initClosetUpload({ token, onExpire, onComplete }) {
       ? selected.length ? 'Add photos' : 'Choose photos'
       : 'Submit another'
     if (selecting) heading.textContent = 'Add pieces'
-  }
-
-  function setProgress(step, label) {
-    steps.forEach((element, index) => {
-      element.toggleAttribute('data-done', index < step)
-      if (index === step) element.setAttribute('aria-current', 'step')
-      else element.removeAttribute('aria-current')
-    })
-    message(feedback, label)
   }
 
   function photosReceived() {
@@ -180,75 +160,13 @@ export function initClosetUpload({ token, onExpire, onComplete }) {
     })
   }
 
-  function showResults(data) {
-    results.replaceChildren(...data.items.map(item => {
-      const result = document.createElement('li')
-      result.className = 'upload-result'
-      const tile = document.createElement('div')
-      tile.className = 'upload-tile'
-      const name = item.name || 'Clothing item'
-      const image = /^https:\/\//i.test(item.image) ? item.image : null
-      tile.append(...imageWithFallback(image, '', 'Photo unavailable'))
-      result.append(tile, name)
-      return result
-    }))
-    const count = data.items.length
-    const summary = []
-    if (count) summary.push(count === 1 ? '1 piece added' : count + ' pieces added')
-    if (data.recognized > 0) summary.push(data.recognized + ' already in your closet')
-    if (data.failed_photos > 0) {
-      summary.push(data.failed_photos === 1 ? '1 photo couldn’t be processed' : data.failed_photos + ' photos couldn’t be processed')
-    }
-    uploadId = null
-    phase = 'complete'
-    heading.textContent = count ? 'Added to your closet' : 'No new pieces added'
-    message(feedback, summary.join(' · ') || 'Try a photo that shows the clothes clearly.')
-    releasePhotos()
-    render()
-    if (dialog.open) heading.focus()
-    onComplete()
-  }
-
-  async function trackUpload() {
-    phase = 'tracking'
-    heading.textContent = 'Digitizing your pieces'
-    setProgress(...stages.get('queued'))
-    render()
-    const deadline = Date.now() + 180_000
-    try {
-      while (!expired && Date.now() < deadline) {
-        const response = await request('/api/closet?upload_id=' + uploadId)
-        if (expired) return
-        if ([401, 403].includes(response.status)) return onExpire()
-        if (!response.ok) {
-          if (response.status === 404) uploadId = null
-          break
-        }
-        const data = await response.json()
-        if (expired) return
-        if (data.status === 'complete' && Array.isArray(data.items)) return showResults(data)
-        if (data.status === 'failed') {
-          uploadId = null
-          return uploadFailed('Oro couldn’t add these photos. You can try again.')
-        }
-        const stage = stages.get(data.status)
-        if (!stage) break
-        setProgress(...stage)
-        await new Promise(resolve => setTimeout(resolve, 2500))
-      }
-    } catch {
-      if (expired) return
-    }
-    if (!expired) photosReceived()
-  }
-
   async function sendPhotos(event) {
     event.preventDefault()
     if (expired || phase !== 'selection' || !selected.length) return
     phase = 'sending'
     heading.textContent = 'Sending your photos'
     message(error)
-    setProgress(0, 'Preparing your photos…')
+    message(feedback, 'Preparing your photos…')
     stack.replaceChildren(...selected.slice(0, 3).map(({ url }) => {
       const card = document.createElement('div')
       card.className = 'upload-scan-card'
@@ -265,7 +183,7 @@ export function initClosetUpload({ token, onExpire, onComplete }) {
       const photos = await Promise.all(selected.map(({ file }) => shrink(file, budget)))
       if (expired) return
       if (photos.includes(null)) return uploadFailed('A photo exceeds the upload limit. Try fewer photos or a smaller JPG copy.')
-      setProgress(0, 'Uploading your photos…')
+      message(feedback, 'Uploading your photos…')
       const encoded = await Promise.all(photos.map(base64))
       if (expired) return
       const response = await request('/api/closet', {
@@ -276,12 +194,6 @@ export function initClosetUpload({ token, onExpire, onComplete }) {
       if (expired) return
       if ([401, 403].includes(response.status)) return onExpire()
       if (response.status !== 202) return uploadFailed(uploadErrors[response.status] || 'Could not upload your photos. Try Submit again.')
-      const receipt = await response.json().catch(() => null)
-      if (expired) return
-      if (typeof receipt?.upload_id === 'string' && UUID.test(receipt.upload_id)) {
-        uploadId = receipt.upload_id
-        return trackUpload()
-      }
       releasePhotos()
       photosReceived()
     } catch {
@@ -299,17 +211,12 @@ export function initClosetUpload({ token, onExpire, onComplete }) {
     if (phase === 'sending') event.preventDefault()
   })
   choose.addEventListener('click', () => input.click())
-  check.addEventListener('click', () => {
-    if (!expired && phase === 'received' && uploadId) trackUpload()
-  })
   input.addEventListener('change', () => {
     const files = [...input.files].filter(file => file.size > 0)
     input.value = ''
-    if (!files.length || expired || phase === 'sending' || phase === 'tracking') return
+    if (!files.length || expired || phase === 'sending') return
     if (phase !== 'selection') {
       releasePhotos()
-      results.replaceChildren()
-      uploadId = null
       phase = 'selection'
     }
     const available = MAX_PHOTOS - selected.length
@@ -329,7 +236,6 @@ export function initClosetUpload({ token, onExpire, onComplete }) {
       trigger.disabled = true
       input.value = ''
       releasePhotos()
-      results.replaceChildren()
       dialog.close()
     },
   }

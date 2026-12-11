@@ -34,6 +34,9 @@
     </section>
     <div class="toolbar">
       <div class="search-field"><input id="search" type="search" aria-label="Search your clothes" placeholder="Search your clothes" maxlength="200"></div>
+      <button id="reload" type="button" aria-label="Reload closet" title="Reload closet" disabled>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.7-6.4L21 8.3M21 3v5.3h-5.3"/></svg>
+      </button>
       <button id="add-photos" type="button" disabled>Add pieces</button>
     </div>
     <div class="categories" id="categories" role="group" aria-label="Clothing categories"></div>
@@ -50,13 +53,9 @@
       <ul id="upload-selection" class="upload-grid" aria-label="Selected photos" hidden></ul>
       <section id="upload-progress" class="upload-progress" aria-label="Upload progress" hidden>
         <div class="upload-art" aria-hidden="true"><div id="upload-stack" class="upload-stack"></div></div>
-        <ol id="upload-steps" class="upload-steps">
-          <li>Upload photos</li><li>Find garments</li><li>Isolate pieces</li><li>Add to closet</li>
-        </ol>
       </section>
       <p id="upload-feedback" role="status" hidden></p>
       <p id="upload-error" role="alert" hidden></p>
-      <ul id="upload-results" class="upload-grid" aria-label="Digitized garments" hidden></ul>
       <div id="upload-actions" class="upload-actions">
         <button id="choose-photos" type="button">
           <span class="upload-icon" aria-hidden="true">
@@ -69,7 +68,6 @@
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4m-4 4 4-4 4 4M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>
           Submit
         </button>
-        <button id="upload-check" type="button" hidden>Check again</button>
       </div>
     </form>
   </dialog>
