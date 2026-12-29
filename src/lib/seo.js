@@ -130,6 +130,14 @@ export const ROUTE_SEO = {
       'a real person at oro reads support questions, press notes, partnership inquiries, and product feedback.',
     priority: '0.5',
   },
+  help: {
+    path: '/help',
+    title: 'What Oro can do - everything you can text your AI stylist',
+    description: 'See everything Oro can help with by text: your closet, outfits, virtual try-on, outfit feedback, shopping, clothing care, and morning messages.',
+    h1: 'Everything you can text Oro',
+    summary: 'A full list of what Oro does, with example texts for each feature.',
+    priority: '0.8',
+  },
   about: {
     path: '/about',
     title: 'Democratizing personal styling for everyone - oro',
@@ -197,6 +205,7 @@ export const PUBLIC_ROUTE_TYPES = [
   'journal',
   'manifesto',
   'contact',
+  'help',
   'about',
   'app-terms',
   'app-privacy',

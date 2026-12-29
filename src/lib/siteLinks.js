@@ -39,6 +39,7 @@ export const NAV_COLUMNS = [
 ]
 
 export const FOOTER_LINKS = [
+  { label: 'what oro can do', href: '/help' },
   { label: 'about the team', href: '/about' },
   { label: 'from the closet', href: '/from-the-closet' },
   { label: 'contact', href: '/contact' },
