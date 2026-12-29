@@ -223,6 +223,7 @@ async function writeLlms(newsletters) {
     '',
     `- Website: ${SITE_URL}`,
     `- Text Oro / find my next look: ${absoluteUrl('/')}`,
+    `- What Oro can do: ${absoluteUrl('/help')}`,
     `- Try oro: ${absoluteUrl('/try-oro')}`,
     `- How it works: ${absoluteUrl('/how-it-works')}`,
     `- Why oro: ${absoluteUrl('/why-oro')}`,
@@ -292,7 +293,14 @@ async function main() {
   const creatorHubTemplate = template
     .replace('<head>', `<head>\n${creatorsFontPreloads}`)
     .replace('</head>', `${creatorHubStyleLinks}\n</head>`)
-  const appTemplates = { checkout: checkoutTemplate, creators: creatorsTemplate, 'creator-hub': creatorHubTemplate }
+  const helpStylesheets = [...new Set(importedStylesheets('src/components/help/Help.jsx'))]
+  if (!helpStylesheets.length) throw new Error('Missing help stylesheets in the client build manifest')
+  const helpStyleLinks = helpStylesheets
+    .filter((file) => !template.includes(`href="/${file}"`))
+    .map((file) => `<link rel="stylesheet" crossorigin href="/${file}">`)
+    .join('\n')
+  const helpTemplate = template.replace('</head>', `${helpStyleLinks}\n</head>`)
+  const appTemplates = { help: helpTemplate, checkout: checkoutTemplate, creators: creatorsTemplate, 'creator-hub': creatorHubTemplate }
   if (!headingsStylesheet) throw new Error('Missing preview heading stylesheet in the client build manifest')
   if (!legalStylesheet) throw new Error('Missing legal page stylesheet in the client build manifest')
   const newsletterEntries = await getNewsletterEntries()

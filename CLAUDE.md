@@ -69,6 +69,7 @@ There is **no** React Router (or any router) dependency. `App.jsx` does its own 
 | `/why-oro` | `why-oro` | `why-oro/WhyOro` |
 | `/honestly` | `manifesto` | `manifesto/Manifesto` |
 | `/contact` | `contact` | `contact/Contact` |
+| `/help` | `help` | `help/Help` (what the texting agent can do; copy in `help/helpContent.js`) |
 
 All non-home pages are `React.lazy` + `Suspense` code-split. `vercel.json` redirects the old `/journal` → `/from-the-closet` and `/manifesto` → `/honestly` (permanent).
 

@@ -45,6 +45,7 @@ export default function LandingFooter({ landing = false, closerTitle = 'your nex
           </div>
           <nav className="halo-footer-legal" aria-label="Company and legal">
             <h3>Explore</h3>
+            <a href="/help">What Oro can do</a>
             <a href="/about">About the team</a>
             <a href="/privacy">Privacy</a>
             <a href="/terms">Terms</a>

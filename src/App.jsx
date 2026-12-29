@@ -18,6 +18,7 @@ const HowItWorksPage = lazy(() => import('./components/how-it-works/HowItWorks')
 const WhyOroPage = lazy(() => import('./components/why-oro/WhyOro'))
 const ManifestoPage = lazy(() => import('./components/manifesto/Manifesto'))
 const ContactPage = lazy(() => import('./components/contact/Contact'))
+const HelpPage = lazy(() => import('./components/help/Help'))
 const AboutPage = lazy(() => import('./components/about/AboutPage'))
 const FeedbackPage = lazy(() => import('./components/feedback/Feedback'))
 const GeoPage = lazy(() => import('./components/geo/GeoPage'))
@@ -52,6 +53,7 @@ export function getRouteFromPath(pathname = '/') {
   if (path === '/why-oro')         return { type: 'why-oro' }
   if (path === '/honestly')        return { type: 'manifesto' }
   if (path === '/contact')         return { type: 'contact' }
+  if (path === '/help')            return { type: 'help' }
   if (path === '/about')           return { type: 'about' }
 
   return { type: 'home' }
@@ -73,7 +75,7 @@ function App({ initialRoute }) {
   const isGeo = route.type === 'geo'
   const isBlog = route.type === 'newsletter' || route.type === 'journal' || route.type === 'about' || isGeo
   const isPrivateForm = isFeedback || isCheckout
-  const isHalo = isHome || isPrivateForm || isCreatorPage || route.type === 'journal' || route.type === 'contact' || route.type === 'about' || route.type === 'newsletter' || isGeo
+  const isHalo = isHome || isPrivateForm || isCreatorPage || route.type === 'journal' || route.type === 'contact' || route.type === 'help' || route.type === 'about' || route.type === 'newsletter' || isGeo
   const pageViewParams = {
     route_type: route.type,
     ...(route.slug ? { newsletter_slug: route.slug } : {}),
@@ -199,6 +201,10 @@ function App({ initialRoute }) {
           ) : route.type === 'contact' ? (
             <Suspense fallback={null}>
               <ContactPage />
+            </Suspense>
+          ) : route.type === 'help' ? (
+            <Suspense fallback={null}>
+              <HelpPage />
             </Suspense>
           ) : route.type === 'about' ? (
             <Suspense fallback={<BlogSkeleton variant="article" />}>
