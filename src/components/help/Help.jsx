@@ -13,6 +13,21 @@ function withCommands(text) {
   ))
 }
 
+function Thread({ feature }) {
+  return (
+    <div className="help-thread">
+      <SmsBubble tone="light-purple" side="right"><span className="sr-only">You: </span>{withCommands(feature.example)}</SmsBubble>
+      {feature.images && (
+        <div className="help-images">
+          {feature.images.map((image) => <img key={image} src={image} alt="Outfit picture from Oro" width="1086" height="1448" loading="lazy" decoding="async" />)}
+        </div>
+      )}
+      <SmsBubble><span className="sr-only">Oro: </span>{withCommands(feature.reply)}</SmsBubble>
+      {feature.sends && <p className="help-sends">+ {feature.sends}</p>}
+    </div>
+  )
+}
+
 export default function Help() {
   return (
     <div className="help halo-container">
@@ -20,7 +35,7 @@ export default function Help() {
         <Text variant="label" muted className="help-kicker">What Oro can do.</Text>
         <Heading as="h1" variant="display">Everything you can <span className="help-em">text <em>Oro</em></span>.</Heading>
         <Text muted className="help-sub">
-          There are no commands to learn. Text the way you’d text a friend with great taste. Here’s what Oro can help with, and a few ways to ask.
+          There are no commands to learn. Text the way you’d text a friend with great taste. Here’s what Oro can help with, with examples of what you might text and what Oro might say back.
         </Text>
       </section>
 
@@ -44,7 +59,7 @@ export default function Help() {
                       <h3>{feature.title}</h3>
                       <p>{withCommands(feature.text)}</p>
                     </div>
-                    <SmsBubble tone="light-purple" side="right">{withCommands(feature.example)}</SmsBubble>
+                    <Thread feature={feature} />
                   </li>
                 ))}
               </ul>
