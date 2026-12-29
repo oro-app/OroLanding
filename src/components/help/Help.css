@@ -16,10 +16,16 @@
 .help-section + .help-section { margin-top: var(--oro-space-20); }
 .help .help-intro { max-width: 560px; margin-top: var(--oro-space-3); text-wrap: pretty; }
 .help-features { margin: var(--oro-space-8) 0 0; padding: 0; list-style: none; }
-.help-features > li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 280px); gap: var(--oro-space-8); align-items: center; padding-block: var(--oro-space-6); border-top: var(--oro-border-width) solid var(--oro-color-border); }
+.help-features > li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 360px); gap: var(--oro-space-8); align-items: start; padding-block: var(--oro-space-6); border-top: var(--oro-border-width) solid var(--oro-color-border); }
 .help-features h3 { margin: 0; font-size: 1.25rem; line-height: 1.35; }
 .help-features p { margin: var(--oro-space-2) 0 0; color: var(--oro-color-muted); line-height: 1.6; text-wrap: pretty; }
-.help-features .sms-bubble { justify-self: end; background: #dccbec; font-size: 1rem; box-shadow: none; }
+.help-thread { display: flex; flex-direction: column; align-items: flex-start; gap: var(--oro-space-4); }
+.help-thread .sms-bubble { max-width: 300px; font-size: 1rem; white-space: pre-line; box-shadow: none; }
+.help-thread .sms-bubble--right { align-self: flex-end; background: #dccbec; }
+.help-thread .sms-bubble--left { background: #fff; filter: drop-shadow(0 1px 5px rgb(51 45 70 / 16%)); }
+.help-images { display: flex; gap: var(--oro-space-2); max-width: 300px; }
+.help-images img { flex: 1 1 0; min-width: 0; max-width: 200px; height: auto; border: var(--oro-border-width) solid var(--oro-color-border); border-radius: 16px; }
+.help-features .help-sends { margin: 0 0 0 var(--oro-space-3); font-size: var(--oro-type-support-size); }
 .help-limits { margin: var(--oro-space-6) 0 0; padding-left: var(--oro-space-5); list-style: disc; line-height: 1.6; }
 .help-limits li { margin-block: var(--oro-space-3); }
 .help-limits li::marker { color: var(--oro-color-accent); }
