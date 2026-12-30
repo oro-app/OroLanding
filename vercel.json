@@ -139,6 +139,7 @@
     { "source": "/app/terms", "destination": "/app/terms.html" },
     { "source": "/app/privacy", "destination": "/app/privacy.html" },
     { "source": "/app", "destination": "/api/app" },
+    { "source": "/demo.mp4", "destination": "/src/assets/demos/full_demo.mp4" },
     { "source": "/terms",   "destination": "/terms.html" },
     { "source": "/privacy", "destination": "/privacy.html" },
     { "source": "/cookies", "destination": "/cookies.html" },
