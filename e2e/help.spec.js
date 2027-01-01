@@ -6,6 +6,8 @@ test('the help page lists what oro does and is linked from the footer', async ({
 
   await page.goto('/help/', { waitUntil: 'domcontentloaded' })
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('What should I text Oro?')
+  const basics = page.locator('.help-category').filter({ has: page.getByRole('heading', { level: 2, name: 'The basics' }) })
+  await expect(basics.getByRole('heading', { level: 3 })).toHaveText(['Manage closet', 'Get outfit ideas'])
   for (const link of await page.locator('.help-nav a').all()) {
     await expect(link).toHaveCSS('text-decoration-line', 'underline')
     await expect(page.locator(await link.getAttribute('href'))).toHaveCount(1)

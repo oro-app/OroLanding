@@ -32,17 +32,15 @@ function HelpLink({ href, children }) {
   return <a className="help-link" href={href}>{children}</a>
 }
 
-function HelpContents() {
-  const categories = [...new Set(HELP_SECTIONS.map(section => section.category))]
-
+function HelpContents({ categories }) {
   return (
     <nav className="help-nav" id="contents" tabIndex={-1} aria-labelledby="contents-title">
       <Heading as="h2" variant="card" id="contents-title">Contents</Heading>
-      {categories.map(category => (
+      {categories.map(({ category, sections }) => (
         <div key={category}>
           <Heading as="h3" variant="subheading">{category}</Heading>
           <ul>
-            {HELP_SECTIONS.filter(section => section.category === category).map(({ id, title }) => (
+            {sections.map(({ id, title }) => (
               <li key={id}><HelpLink href={`#${id}`}>{title}</HelpLink></li>
             ))}
           </ul>
@@ -75,6 +73,11 @@ function Examples({ features, title, id }) {
 }
 
 export default function Help() {
+  const categories = [...new Set(HELP_SECTIONS.map(section => section.category))].map(category => ({
+    category,
+    sections: HELP_SECTIONS.filter(section => section.category === category),
+  }))
+
   return (
     <div className="help halo-container">
       <section className="help-hero">
@@ -87,18 +90,23 @@ export default function Help() {
       </section>
 
       <div className="help-layout">
-        <HelpContents />
+        <HelpContents categories={categories} />
 
         <div>
-          {HELP_SECTIONS.map(({ id, title, intro, features }) => (
-            <section key={id} id={id} tabIndex={-1} className="help-section" aria-labelledby={`${id}-title`}>
-              <Heading as="h2" variant="title" id={`${id}-title`}>{title}</Heading>
-              <Text muted className="help-intro">{intro}</Text>
-              {features ? (
-                <Examples features={features} title={title} id={id} />
-              ) : (
-                <ul className="help-limits">{HELP_LIMITS.map(limit => <li key={limit}>{limit}</li>)}</ul>
-              )}
+          {categories.map(({ category, sections }) => (
+            <section key={category} className="help-category">
+              <Heading as="h2" variant="title">{category}</Heading>
+              {sections.map(({ id, title, intro, features }) => (
+                <section key={id} id={id} tabIndex={-1} className="help-section" aria-labelledby={`${id}-title`}>
+                  <Heading as="h3" variant="card" id={`${id}-title`}>{title}</Heading>
+                  <Text muted className="help-intro">{intro}</Text>
+                  {features ? (
+                    <Examples features={features} title={title} id={id} />
+                  ) : (
+                    <ul className="help-limits">{HELP_LIMITS.map(limit => <li key={limit}>{limit}</li>)}</ul>
+                  )}
+                </section>
+              ))}
             </section>
           ))}
 
