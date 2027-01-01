@@ -14,10 +14,10 @@ test('the help page lists what oro does and is linked from the footer', async ({
 test('mobile readers can jump to a topic and explore another conversation', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 })
   await page.goto('/help/')
-  await page.locator('#contents').getByText('Get your first outfit').click()
+  await page.locator('#contents').getByText('Get outfit ideas').click()
   await expect(page.locator('#outfits')).toBeInViewport()
   await expect(page.getByText('What should I wear to dinner tonight?')).toBeVisible()
-  await page.getByText('See a few options', { exact: true }).click()
+  await page.getByText('Compare outfits', { exact: true }).click()
   await expect(page.getByText('Give me 3 fits for the office')).toBeVisible()
   await page.locator('#outfits .help-back').click()
   await expect(page.locator('#contents')).toBeInViewport()

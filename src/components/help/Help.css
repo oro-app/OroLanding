@@ -44,6 +44,4 @@
   .help-hero { max-width: 860px; margin-inline: auto; text-align: center; padding-block: var(--oro-space-20); }
   .help-hero .help-thread { max-width: 520px; margin-inline: auto; text-align: left; }
   .help-layout { grid-template-columns: 280px minmax(0, 640px); justify-content: center; gap: var(--oro-space-16); }
-  .help-nav { position: sticky; top: calc(var(--halo-header-height) + 1rem); max-height: calc(100dvh - var(--halo-header-height) - 2rem); overflow-y: auto; }
-  .help-back { display: none; }
 }
