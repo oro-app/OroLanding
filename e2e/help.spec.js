@@ -19,6 +19,6 @@ test('mobile readers can jump to a topic and explore another conversation', asyn
   await expect(page.getByText('What should I wear to dinner tonight?')).toBeVisible()
   await page.getByText('Compare outfits', { exact: true }).click()
   await expect(page.getByText('Give me 3 fits for the office')).toBeVisible()
-  await page.locator('#outfits .help-back').click()
+  await page.locator('#outfits').getByRole('link', { name: 'Back to contents' }).click()
   await expect(page.locator('#contents')).toBeInViewport()
 })

@@ -7,15 +7,12 @@
 
 .help-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--oro-space-12); align-items: start; }
 .help-nav, .help-section { scroll-margin-top: calc(var(--halo-header-height) + var(--oro-space-4)); }
-.help-nav { padding: var(--oro-space-6); border-radius: var(--oro-radius-card); background: var(--oro-color-soft); }
-.help-nav h2 { margin: 0; font-size: 1.5rem; }
 .help-nav h3 { margin: var(--oro-space-5) 0 var(--oro-space-1); font-size: 1rem; }
 .help-nav ul { margin: 0; padding: 0; list-style: none; }
-.help-nav li { border-top: 1px solid var(--oro-color-border); }
-.help-nav a, .help-back, .help summary { display: flex; align-items: center; min-height: 44px; gap: 1rem; }
-.help-nav a::after { content: ''; margin-left: auto; width: 7px; height: 7px; border: solid currentColor; border-width: 0 1px 1px 0; transform: rotate(45deg); }
-.help-nav a:hover, .help summary:hover { color: var(--oro-color-accent); }
-.help-back { width: fit-content; margin-top: var(--oro-space-3); text-decoration: underline; text-underline-offset: 4px; }
+.help-link, .help summary { display: flex; align-items: center; min-height: 44px; gap: 1rem; }
+.help-link:hover, .help summary:hover { color: var(--oro-color-accent); }
+.help-section > .help-link { margin-top: var(--oro-space-3); }
+.help-link { width: fit-content; text-decoration: underline; text-underline-offset: 4px; }
 
 .help-section + .help-section { margin-top: var(--oro-space-12); }
 .help .help-intro { margin-block: var(--oro-space-3) var(--oro-space-6); text-wrap: pretty; }

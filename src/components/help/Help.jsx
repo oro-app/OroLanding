@@ -28,9 +28,31 @@ function Thread({ feature }) {
   )
 }
 
-export default function Help() {
+function HelpLink({ href, children }) {
+  return <a className="help-link" href={href}>{children}</a>
+}
+
+function HelpContents() {
   const categories = [...new Set(HELP_SECTIONS.map(section => section.category))]
 
+  return (
+    <nav className="help-nav" id="contents" tabIndex={-1} aria-labelledby="contents-title">
+      <Heading as="h2" variant="card" id="contents-title">Contents</Heading>
+      {categories.map(category => (
+        <div key={category}>
+          <Heading as="h3" variant="subheading">{category}</Heading>
+          <ul>
+            {HELP_SECTIONS.filter(section => section.category === category).map(({ id, title }) => (
+              <li key={id}><HelpLink href={`#${id}`}>{title}</HelpLink></li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </nav>
+  )
+}
+
+export default function Help() {
   return (
     <div className="help halo-container">
       <section className="help-hero">
@@ -43,19 +65,7 @@ export default function Help() {
       </section>
 
       <div className="help-layout">
-        <nav className="help-nav" id="contents" tabIndex={-1} aria-labelledby="contents-title">
-          <h2 id="contents-title">Contents</h2>
-          {categories.map(category => (
-            <div key={category}>
-              <h3>{category}</h3>
-              <ul>
-                {HELP_SECTIONS.filter(section => section.category === category).map(({ id, title }) => (
-                  <li key={id}><a href={`#${id}`}>{title}</a></li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </nav>
+        <HelpContents />
 
         <div>
           {HELP_SECTIONS.map(({ id, title, intro, features }) => (
@@ -71,7 +81,7 @@ export default function Help() {
               )) : (
                 <ul className="help-limits">{HELP_LIMITS.map(limit => <li key={limit}>{limit}</li>)}</ul>
               )}
-              <a className="help-back" href="#contents">Back to contents</a>
+              <HelpLink href="#contents">Back to contents</HelpLink>
             </section>
           ))}
 
