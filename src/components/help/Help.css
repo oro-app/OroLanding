@@ -11,8 +11,7 @@
 .help-nav ul { margin: 0; padding: 0; list-style: none; }
 .help-link, .help summary { display: flex; align-items: center; min-height: 44px; gap: 1rem; }
 .help-link:hover, .help summary:hover { color: var(--oro-color-accent); }
-.help-section > .help-link { margin-top: var(--oro-space-3); }
-.help-link { width: fit-content; text-decoration: underline; text-underline-offset: 4px; }
+.help-nav .help-link { width: fit-content; text-decoration: underline; text-underline-offset: 4px; }
 
 .help-section + .help-section { margin-top: var(--oro-space-12); }
 .help .help-intro { margin-block: var(--oro-space-3) var(--oro-space-6); text-wrap: pretty; }

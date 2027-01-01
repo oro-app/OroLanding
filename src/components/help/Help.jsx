@@ -81,7 +81,6 @@ export default function Help() {
               )) : (
                 <ul className="help-limits">{HELP_LIMITS.map(limit => <li key={limit}>{limit}</li>)}</ul>
               )}
-              <HelpLink href="#contents">Back to contents</HelpLink>
             </section>
           ))}
 

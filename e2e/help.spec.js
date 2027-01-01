@@ -7,6 +7,7 @@ test('the help page lists what oro does and is linked from the footer', async ({
   await page.goto('/help/', { waitUntil: 'domcontentloaded' })
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('What should I text Oro?')
   for (const link of await page.locator('.help-nav a').all()) {
+    await expect(link).toHaveCSS('text-decoration-line', 'underline')
     await expect(page.locator(await link.getAttribute('href'))).toHaveCount(1)
   }
 })
@@ -19,6 +20,5 @@ test('mobile readers can jump to a topic and explore another conversation', asyn
   await expect(page.getByText('What should I wear to dinner tonight?')).toBeVisible()
   await page.getByText('Compare outfits', { exact: true }).click()
   await expect(page.getByText('Give me 3 fits for the office')).toBeVisible()
-  await page.locator('#outfits').getByRole('link', { name: 'Back to contents' }).click()
-  await expect(page.locator('#contents')).toBeInViewport()
+  await expect(page.locator('.help-section a[href="#contents"]')).toHaveCount(0)
 })
