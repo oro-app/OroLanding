@@ -134,7 +134,7 @@ export const ROUTE_SEO = {
     path: '/help',
     title: 'What Oro can do - everything you can text your AI stylist',
     description: 'See everything Oro can help with by text: your closet, outfits, virtual try-on, outfit feedback, shopping, clothing care, and morning messages.',
-    h1: 'Everything you can text Oro',
+    h1: 'What should I text Oro?',
     summary: 'A full list of what Oro does, with example texts for each feature.',
     priority: '0.8',
   },

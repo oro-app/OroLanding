@@ -29,48 +29,51 @@ function Thread({ feature }) {
 }
 
 export default function Help() {
+  const categories = [...new Set(HELP_SECTIONS.map(section => section.category))]
+
   return (
     <div className="help halo-container">
       <section className="help-hero">
-        <Text variant="label" muted className="help-kicker">What Oro can do.</Text>
-        <Heading as="h1" variant="display">Everything you can <span className="help-em">text <em>Oro</em></span>.</Heading>
-        <Text muted className="help-sub">
-          There are no commands to learn. Text the way you’d text a friend with great taste. Here’s what Oro can help with, with examples of what you might text and what Oro might say back.
-        </Text>
+        <Heading as="h1" variant="display">What should I <span className="help-em">text <em>Oro</em></span>?</Heading>
+        <Text muted className="help-sub">Start with what’s on your mind. Here’s how your first chat might go.</Text>
+        <Thread feature={{
+          example: 'Dinner in an hour and I have no idea what to wear',
+          reply: 'let’s start with one piece you love. what are you in the mood to wear?',
+        }} />
       </section>
 
       <div className="help-layout">
-        <nav className="help-nav" aria-label="On this page">
-          <ul>
-            {HELP_SECTIONS.map(({ id, title }) => <li key={id}><a href={`#${id}`}>{title}</a></li>)}
-            <li><a href="#limits">What Oro can’t do</a></li>
-          </ul>
+        <nav className="help-nav" id="contents" tabIndex={-1} aria-labelledby="contents-title">
+          <h2 id="contents-title">Contents</h2>
+          {categories.map(category => (
+            <div key={category}>
+              <h3>{category}</h3>
+              <ul>
+                {HELP_SECTIONS.filter(section => section.category === category).map(({ id, title }) => (
+                  <li key={id}><a href={`#${id}`}>{title}</a></li>
+                ))}
+              </ul>
+            </div>
+          ))}
         </nav>
 
         <div>
           {HELP_SECTIONS.map(({ id, title, intro, features }) => (
-            <section key={id} id={id} className="help-section" aria-labelledby={`${id}-title`}>
+            <section key={id} id={id} tabIndex={-1} className="help-section" aria-labelledby={`${id}-title`}>
               <Heading as="h2" variant="title" id={`${id}-title`}>{title}</Heading>
               <Text muted className="help-intro">{intro}</Text>
-              <ul className="help-features">
-                {features.map((feature) => (
-                  <li key={feature.title}>
-                    <div>
-                      <h3>{feature.title}</h3>
-                      <p>{withCommands(feature.text)}</p>
-                    </div>
-                    <Thread feature={feature} />
-                  </li>
-                ))}
-              </ul>
+              {features ? features.map((feature, index) => (
+                <details key={feature.title} open={index === 0}>
+                  <summary>{feature.title}</summary>
+                  <Thread feature={feature} />
+                  <p>{withCommands(feature.text)}</p>
+                </details>
+              )) : (
+                <ul className="help-limits">{HELP_LIMITS.map(limit => <li key={limit}>{limit}</li>)}</ul>
+              )}
+              <a className="help-back" href="#contents">Back to contents</a>
             </section>
           ))}
-
-          <section id="limits" className="help-section" aria-labelledby="limits-title">
-            <Heading as="h2" variant="title" id="limits-title">What Oro can’t do</Heading>
-            <Text muted className="help-intro">Oro is a stylist, not a general assistant. It won’t:</Text>
-            <ul className="help-limits">{HELP_LIMITS.map((limit) => <li key={limit}>{limit}</li>)}</ul>
-          </section>
 
           <aside className="help-cta" aria-labelledby="help-cta-title">
             <Heading as="h2" variant="section" id="help-cta-title">Not sure where to start?</Heading>

@@ -11,8 +11,9 @@ import tailoredWorkday from '../../assets/outfit-gallery/tailored-workday.webp'
 export const HELP_SECTIONS = [
   {
     id: 'closet',
-    title: 'Your closet',
-    intro: 'Oro styles you from clothes you already own, so this is the best place to start.',
+    category: 'The basics',
+    title: 'Add your clothes',
+    intro: 'Start with a few favourites. A photo of the clothes on your bed is enough.',
     features: [
       { title: 'Add clothes by texting photos', text: 'Send up to 10 photos in one message. Single pieces, piles on the bed, and mirror selfies all work. Oro finds each piece and sends back a picture of what was added.', example: 'Add these to my closet', reply: 'done, 6 new pieces are in your closet. that’s 23 now - more combos to work with', sends: 'a picture of everything added' },
       { title: 'Open your closet page', text: 'Get a private link where you can see everything, rename or delete pieces, clear out duplicates, and upload more photos. It works for one hour. Anyone with the link can change your closet, so keep it to yourself.', example: 'Send me my closet link', reply: 'here you go. it works for an hour, and anyone with the link can see and change your closet, so keep it to yourself', sends: 'your closet link' },
@@ -21,20 +22,22 @@ export const HELP_SECTIONS = [
   },
   {
     id: 'outfits',
-    title: 'Outfits',
-    intro: 'Full looks from your own closet, sent as a picture with the reasoning behind them.',
+    category: 'The basics',
+    title: 'Get your first outfit',
+    intro: 'Got plans tonight? Tell Oro where you’re going and see what works from your closet.',
     features: [
-      { title: 'Get dressed for anything', text: 'Work, a date, a wedding, a flight, a lazy Sunday. Say where you’re going and how you want to feel.', example: 'What should I wear to dinner tonight?', reply: 'here’s your fit!\n\nhere’s the quick reasoning: the black knit keeps the satin skirt from feeling too dressy, and the slingbacks make it dinner', images: [classyDinner] },
+      { title: 'Get dressed for anything', text: 'Work, a date, a wedding, a flight, a lazy Sunday. Say where you’re going and how you want to feel.', example: 'What should I wear to dinner tonight?', reply: 'the black knit keeps the satin skirt from feeling too dressy, and the slingbacks make it dinner', images: [classyDinner] },
       { title: 'See a few options', text: 'Ask for up to 3 outfits at a time.', example: 'Give me 3 fits for the office', reply: 'here are your fits!\n\n1. easy blue - the oxford and navy chinos do all the work\n2. soft tailoring - the suede jacket relaxes the pleated trousers\n3. big meeting - the double-breasted blazer means business', images: [businessCasual, creativeSmartCasual, tailoredWorkday] },
-      { title: 'Build around a piece', text: 'Name something you want to wear, or send a photo of it, and Oro styles the rest.', example: 'Make an outfit with my pink cardigan', reply: 'here’s your fit!\n\nhere’s the quick reasoning: the cream keeps the pink soft, and the burgundy shoes and bag stop it from getting too sweet', images: [softDate] },
-      { title: 'Change what you don’t like', text: 'Swap a piece, change the mood, or start over.', example: 'Swap the jeans for something dressier', reply: 'here’s your fit!\n\nhere’s the quick reasoning: pleated black trousers sharpen it up, and the white tee keeps it from feeling like a suit', images: [smartCasual] },
+      { title: 'Build around a piece', text: 'Name something you want to wear, or send a photo of it, and Oro styles the rest.', example: 'Make an outfit with my pink cardigan', reply: 'the cream keeps the pink soft, and the burgundy shoes and bag stop it from getting too sweet', images: [softDate] },
+      { title: 'Change what you don’t like', text: 'Swap a piece, change the mood, or start over.', example: 'Swap the jeans for something dressier', reply: 'pleated black trousers sharpen it up, and the white tee keeps it from feeling like a suit', images: [smartCasual] },
       { title: 'Dress for the weather', text: 'Tell Oro your city once and outfits will take the forecast into account.', example: 'I live in Toronto', reply: 'noted, you’re in toronto. i’ll check the weather there when i dress you' },
       { title: 'See an outfit again', text: 'Oro can resend the last look it made for you.', example: 'Send me that outfit again', reply: 'here it is again', images: [classyDinner] },
     ],
   },
   {
     id: 'try-on',
-    title: 'Try-on',
+    category: 'Features',
+    title: 'Try it on',
     intro: 'Send one full-body photo and see clothes on you before you get changed.',
     features: [
       { title: 'Try on an outfit', text: 'See any outfit Oro made for you, on you.', example: 'Show me this on me', reply: 'your try-on’s ready. tell me if anything looks off', sends: 'a picture of you in the outfit' },
@@ -44,7 +47,8 @@ export const HELP_SECTIONS = [
   },
   {
     id: 'feedback',
-    title: 'Honest opinions',
+    category: 'Features',
+    title: 'Get a second opinion',
     intro: 'Oro has taste and will tell you, kindly, when something isn’t working.',
     features: [
       { title: 'Get feedback on your outfit', text: 'Send a photo of what you’re wearing and ask what works and what to change.', example: 'Does this work for a first date?', reply: 'yes, the jacket is doing a lot for you. i’d swap the running shoes for something cleaner - they’re the only part that says errands' },
@@ -54,7 +58,8 @@ export const HELP_SECTIONS = [
   },
   {
     id: 'shopping',
-    title: 'Shopping',
+    category: 'Features',
+    title: 'Shop for something new',
     intro: 'When you do want something new, Oro searches online stores and sends picks with prices, reasons, and links. You check out with the store.',
     features: [
       { title: 'Find a specific piece', text: 'Describe it, with a budget if you have one.', example: 'Find me black trousers under $120', reply: 'wide-leg wool-blend trousers, $98 - they drape well and work with the loafers you own', sends: 'a link to the store' },
@@ -71,7 +76,8 @@ export const HELP_SECTIONS = [
   },
   {
     id: 'advice',
-    title: 'Style and clothing advice',
+    category: 'Features',
+    title: 'Ask for style advice',
     intro: 'You don’t need a closet or a photo for these. If it’s about clothes or style, just ask.',
     features: [
       { title: 'Take care of your clothes', text: 'Washing, stains, storage, and making things last.', example: 'How do I keep my white tees white?', reply: 'wash them with whites only and skip the fabric softener, it leaves a film that dulls them. add oxygen bleach instead of chlorine, which can turn them yellow' },
@@ -83,7 +89,8 @@ export const HELP_SECTIONS = [
   },
   {
     id: 'mornings',
-    title: 'Morning messages',
+    category: 'Make it yours',
+    title: 'Set up morning texts',
     intro: 'A text to start the day, usually with two outfits from your closet.',
     features: [
       { title: 'Pick your time', text: 'Choose any hour or half hour, in your own timezone.', example: 'Text me outfits at 7:30 every morning', reply: 'done, you’ll hear from me at 7:30 every morning' },
@@ -92,7 +99,8 @@ export const HELP_SECTIONS = [
   },
   {
     id: 'memory',
-    title: 'What Oro remembers',
+    category: 'Make it yours',
+    title: 'Tell Oro what you like',
     intro: 'Tell Oro something once and it carries into future advice. You can change or clear it by text.',
     features: [
       { title: 'Your taste', text: 'What you love, what you avoid, and what your week looks like.', example: 'I never wear skinny jeans', reply: 'noted, no skinny jeans' },
@@ -102,14 +110,16 @@ export const HELP_SECTIONS = [
   },
   {
     id: 'account',
-    title: 'Your account',
-    intro: 'The practical things, also by text.',
+    category: 'Account & support',
+    title: 'Billing and text settings',
+    intro: 'You can handle these right in the same conversation.',
     features: [
       { title: 'Manage your subscription', text: 'Get a link to see your price, update your payment method, or cancel.', example: 'I want to cancel my subscription', reply: 'you can manage billing or cancel here', sends: 'your billing link' },
       { title: 'Report a problem', text: 'Tell Oro when something goes wrong and it will let the team know.', example: 'My last outfit never showed up', reply: 'ugh, sorry about that. i’ve let the team know. want me to send it again?' },
       { title: 'Stop all texts', text: 'Reply STOP to stop every message and START to come back. STOP doesn’t cancel a paid subscription, so cancel that separately.', example: 'STOP', reply: 'you’re unsubscribed - no more texts from oro. reply START to resubscribe.' },
     ],
   },
+  { id: 'limits', category: 'Account & support', title: 'What Oro can’t do', intro: 'These requests are outside what Oro can do.' },
 ]
 
 export const HELP_LIMITS = [
