@@ -18,6 +18,8 @@ test('mobile readers can jump to a topic and explore another conversation', asyn
   await page.locator('#contents').getByText('Get outfit ideas').click()
   await expect(page.locator('#outfits')).toBeInViewport()
   await expect(page.getByText('What should I wear to dinner tonight?')).toBeVisible()
+  await expect(page.getByText('Compare outfits', { exact: true })).toBeHidden()
+  await page.locator('#outfits').getByText('More examples').click()
   await page.getByText('Compare outfits', { exact: true }).click()
   await expect(page.getByText('Give me 3 fits for the office')).toBeVisible()
   await expect(page.locator('.help-section a[href="#contents"]')).toHaveCount(0)

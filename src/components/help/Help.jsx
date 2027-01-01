@@ -52,6 +52,28 @@ function HelpContents() {
   )
 }
 
+function Examples({ features, title, id }) {
+  const [first, ...more] = features.map((feature, index) => (
+    <details key={feature.title} open={index === 0}>
+      <summary>{feature.title}</summary>
+      <Thread feature={feature} />
+      <p>{withCommands(feature.text)}</p>
+    </details>
+  ))
+
+  return (
+    <>
+      {first}
+      {more.length === 1 || id === 'closet' || id === 'account' ? more : (
+        <details className="help-more">
+          <summary>More examples ({more.length})<span className="sr-only"> for {title}</span></summary>
+          {more}
+        </details>
+      )}
+    </>
+  )
+}
+
 export default function Help() {
   return (
     <div className="help halo-container">
@@ -72,13 +94,9 @@ export default function Help() {
             <section key={id} id={id} tabIndex={-1} className="help-section" aria-labelledby={`${id}-title`}>
               <Heading as="h2" variant="title" id={`${id}-title`}>{title}</Heading>
               <Text muted className="help-intro">{intro}</Text>
-              {features ? features.map((feature, index) => (
-                <details key={feature.title} open={index === 0}>
-                  <summary>{feature.title}</summary>
-                  <Thread feature={feature} />
-                  <p>{withCommands(feature.text)}</p>
-                </details>
-              )) : (
+              {features ? (
+                <Examples features={features} title={title} id={id} />
+              ) : (
                 <ul className="help-limits">{HELP_LIMITS.map(limit => <li key={limit}>{limit}</li>)}</ul>
               )}
             </section>
